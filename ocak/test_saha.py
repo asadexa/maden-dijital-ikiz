@@ -1,6 +1,7 @@
 """Saha süslemesinin tasarımı bozmadığını sınar: python ocak/test_saha.py (önce ocak/saha.py)"""
 import base64, zlib
 import numpy as np
+import shapely as sh
 import cizim, saha, saha_paket, tarama
 
 N = np.load(saha.CIKTI / "saha.npz")
@@ -24,6 +25,16 @@ def test_kamyon_yolu_tasarimdaki_rampalarda():
     o = cizim.kur(cizim.oku(saha.KOK / "kaynak/playpit2023.dxf")[0])
     y = saha.YOL[:11]
     assert np.abs(tarama.yukseklik(o.nokta, o.ucgen, y[:, :2]) - y[:, 2]).max() < .35
+
+
+def test_moloz_yolu_ve_agzi_kapatmaz():
+    o = cizim.kur(cizim.oku(saha.KOK / "kaynak/playpit2023.dxf")[0])
+    yol = sh.union_all([g.poligon for g in o.ogeler if g.tur == "yol"])
+    dip = sh.union_all([g.poligon.boundary for g in o.ogeler if g.tur == "sev"])
+    L = saha_paket.moloz(np.random.default_rng(12))
+    p = sh.points([q[:2] for q in L])
+    assert len(L) > 60 and sh.distance(p, yol).min() > 3.5 and sh.distance(p, sh.Point(92, 128)).min() > 15
+    assert sh.distance(p, dip).max() < 1.5, "moloz şev dibinde değil"
 
 
 def test_yukselti_paketi_geri_acilir():
