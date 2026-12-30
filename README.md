@@ -2,7 +2,7 @@
 
 RGB veya 360° videodan ölçülebilir ve fotogerçekçi 3B maden modelleri üretmeyi hedefleyen platform.
 
-**Durum:** Hedef saha açık ocak olduğu için ilk hedef, proje çiziminden 3B ikiz çıkarmak; bunun ilk pilotu örnek bir çizimle çalışıyor. Yeraltı video çalışması: Pilot 1 ilk kayıtta başarılı, tarafsız ikinci kayıtta başarısız; kamera yolu sağlamlaştırılıyor. Ürün teknoloji yığını seçilmedi.
+**Durum:** Tarafsız sınavda kamera yolu geçti (5,8 cm); plan karşılaştırması yanlış uyarı oranında kaldı (%40, hedef %10). Gerçek, karanlık bir maden galerisinde pilot yapıldı.
 
 - [Fizibilite raporu](docs/fizibilite-raporu.md): karar, kanıtlar, mimari, riskler, PoC metrikleri ve yol haritası
 - [Açık veri, CAD entegrasyonu ve pilot planı](docs/veri-ve-pilot-plani.md): veri kümeleri, plan–gerçek karşılaştırması, saha adayları
