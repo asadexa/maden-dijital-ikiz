@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Maden dijital ikizi filmi</title>
+<meta name="claude:search" content="A one-minute cinematic WebGL film in Turkish about a digital twin of an underground mine and VR training inside it: gas checks, self-rescuers, roof bolts, loaders, fire escape. Press play to watch with sound, scrub the timeline, or walk the 3D gallery yourself. Dark tunnels, volumetric headlamps, point clouds. Also: promo film, mine safety training video, 3D mine tour.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Archivo;src:url(lib/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Archivo;src:url(lib/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:#f4efe4;color-scheme:dark;font:16px/1.5 Archivo,"Segoe UI",Arial,sans-serif;overflow:hidden;display:grid;place-items:center}
+#kare{position:relative;width:100%;height:100%;outline:0;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font:600 16px/1 Archivo,"Segoe UI",Arial,sans-serif;font-stretch:112%;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:rgba(20,17,13,.72);color:#f4efe4;cursor:pointer;white-space:nowrap}
+button:hover{background:rgba(74,62,46,.9)}
+:focus-visible{outline:3px solid #dcec6a;outline-offset:2px}
+.afis{position:fixed;left:max(6vw,16px);right:16px;bottom:max(7vh,20px);opacity:0;visibility:hidden}
+h1{margin:0 0 10px;font-size:clamp(32px,5.6vw,84px);line-height:1.02;font-weight:600;font-stretch:112%;letter-spacing:-.018em;max-width:13em;text-wrap:balance}
+.afis p{margin:0 0 24px;font-size:clamp(16px,1.5vw,22px);max-width:36em;color:#ddd3c1}
+.sira{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#basla{background:#dcec6a;color:#16180a;min-height:54px;padding:0 28px;font-size:18px}#basla:hover{background:#ecf98a}
+#yukle{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:#000;transition:opacity 1s}
+#yukle div{width:min(320px,70vw);height:3px;background:#2a251e}#dolu{display:block;height:100%;width:0;background:#ffdcb0;transition:width .3s}
+.hazir #yukle{opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
+.hazir[data-kip=afis] .afis{opacity:1;visibility:visible;transition:opacity 1.2s .5s}
+.cubuk{position:fixed;left:0;right:0;bottom:0;padding:12px max(2vw,16px) 14px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.uyanik[data-kip=film] #film,.uyanik[data-kip=film] #film *,[data-kip=gez] #gezi{opacity:1;visibility:visible;transition:opacity .35s}
+[data-kip=film]:not(.uyanik){cursor:none}
+#bolum{margin-inline:6px auto;font-weight:600}
+input[type=range]{appearance:none;width:100%;height:28px;margin:0 0 4px;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#dcec6a var(--k,0%),rgba(244,239,228,.3) var(--k,0%))}
+input[type=range]::-moz-range-track{height:4px;background:rgba(244,239,228,.3)}input[type=range]::-moz-range-progress{height:4px;background:#dcec6a}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:#dcec6a;margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#dcec6a}
+#gezi p{margin:0 0 10px;text-shadow:0 1px 6px #000,0 0 2px #000}#durak{font-weight:600;font-size:18px}
+[data-kip=gez] #kare{cursor:grab}
+.yuru{display:none}@media(pointer:coarse){.yuru{display:inline-block}.tus{display:none}}
+@media(max-width:520px){button{padding:0 12px;font-size:15px}#bolum{width:100%;order:-1}}
+</style>
+</head>
+<body data-kip="afis">
+<main id="kare" tabindex="-1" aria-label="Maden dijital ikizi filmi"><canvas id="gl"></canvas><canvas id="yazi"></canvas></main>
+<section class="afis"><h1>Madene inmeden, madeni tanıyın.</h1><p>Maden dijital ikizi ve onun içinde geçen VR işçi eğitimi. Bir dakikalık film, sesli izleyin.</p><div class="sira"><button id="basla">Filmi başlat</button><button id="gez">Madende kendin gez</button></div></section>
+<section class="cubuk" id="film" aria-label="Oynatma"><input id="cizgi" type="range" min="0" max="69" step="0.05" value="0" aria-label="Zaman"><div class="sira"><button id="oynat">Oynat</button><span id="bolum"></span><button id="gez2">Madende kendin gez</button><button id="ses">Sesi kapat</button><button id="tam">Tam ekran</button></div></section>
+<section class="cubuk" id="gezi" aria-label="Gezinti"><p id="durak"></p><p class="tus">Yürümek için W A S D ya da ok tuşları, bakmak için sürükleyin. Shift hızlandırır.</p><div class="sira"><button id="ileri" class="yuru">İleri</button><button id="geri" class="yuru">Geri</button><button id="gorunum">Nokta bulutu görünümü</button><button id="filme">Filme dön</button></div></section>
+<div id="yukle"><span id="durum">Maden kuruluyor</span><div><i id="dolu"></i></div></div>
+<script src="lib/three.min.js"></script>
+<script src="js/model/isci.js"></script>
+<script src="js/model/yuz_a.js"></script>
+<script src="js/model/yuz_b.js"></script>
+<script src="js/model/gozluk.js"></script>
+<script src="js/model/elkumanda.js"></script>
+<script src="js/model/elcihaz.js"></script>
+<script src="js/model/yukleyici.js"></script>
+<script src="js/model/kurtarici.js"></script>
+<script src="js/model/kurtarici_acik.js"></script>
+<script src="js/model/gazolcer.js"></script>
+<script src="js/dunya.js"></script>
+<script src="js/malzeme.js"></script>
+<script src="js/model.js"></script>
+<script src="js/nesneler.js"></script>
+<script src="js/sahne.js"></script>
+<script src="js/kurgu.js"></script>
+<script src="js/muzik.js"></script>
+<script src="js/film.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+ "id": "burakyilmaz6606/maden-ikiz-tunel",
+ "title": "maden-ikiz-tunel",
+ "code_file": "egit.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "burakyilmaz6606/maden-ikiz-tunel-veri"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

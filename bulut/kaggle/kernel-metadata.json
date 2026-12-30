@@ -1,0 +1,3 @@
+{"id": "burakyilmaz6606/maden-ikiz-splat", "title": "maden-ikiz-splat", "code_file": "egit.py", "language": "python",
+ "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+ "dataset_sources": ["burakyilmaz6606/maden-ikiz-pilot1"], "competition_sources": [], "kernel_sources": []}

@@ -1,0 +1,2 @@
+SHA-256 1896aec87964f077810a952a7f25da8885677a08b3f05534d180f3d8aba081ae
+dosyalar: kareler, operator_maske, sfm, yeniden_bagla, iyilestir, yorunge, yogun, birlestir, sonuc, karsilastir, plan, calistir
