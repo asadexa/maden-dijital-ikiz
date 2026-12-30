@@ -6,6 +6,7 @@ from pathlib import Path
 HEDEF = Path(__file__).parents[1] / "data/ocak/doku"
 DOKU = ["rock_face_03", "quarry_wall_02", "marble_cliff_05", "cliff_side", "dry_ground_rocks", "rocks_ground_02",
         "rocks_ground_08", "dirt_aerial_02", "gravelly_sand", "aerial_ground_rock"]
+MAKINE = ["rusty_metal_04", "concrete_wall_006", "metal_plate_02"]          # makine yüzeyi: pas, kir akması, çizik
 GOK = "qwantani_afternoon_puresky"
 
 
@@ -28,6 +29,8 @@ if __name__ == "__main__":
     for d in DOKU:
         f = al(f"https://api.polyhaven.com/files/{d}", True)
         isler += [(f"{d}_{k}.jpg", f[t]["2k"]["jpg"]["url"]) for k, t in (("renk", "Diffuse"), ("normal", "nor_gl"))]
+    for d in MAKINE:
+        isler.append((f"{d}_renk.jpg", al(f"https://api.polyhaven.com/files/{d}", True)["Diffuse"]["1k"]["jpg"]["url"]))
     f = al(f"https://api.polyhaven.com/files/{GOK}", True)
     isler += [("gok.hdr", f["hdri"]["2k"]["hdr"]["url"]), ("gok.jpg", f["tonemapped"]["url"])]
     with ThreadPoolExecutor(8) as p:

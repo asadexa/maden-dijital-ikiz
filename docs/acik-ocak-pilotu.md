@@ -43,11 +43,15 @@ Aynı kare, proje çizgileriyle:
 
 ![Proje çizgileri](acik-ocak-saha-cizgi.jpg)
 
+Sahada yürürken:
+
+![Yürüyüş](acik-ocak-yuruyus.jpg)
+
 Tabandan yakın plan:
 
 ![Yakın plan](acik-ocak-saha-yakin.jpg)
 
-"Saha" sekmesi aynı ocağı çalışan bir maden gibi gösterir. Tıklama, kazı kaydırıcısı ve proje çizgileri burada da çalışır.
+"Sahada gez" sekmesinde ocakta yürünür (W A S D, zemine tıklama, "Araçla tur"); dik şevler, seddeler ve makineler engeldir, yeraltı ağzından içeri kesintisiz girilir. "Saha" sekmesi aynı ocağı çalışan bir maden gibi gösterir. Tıklama, kazı kaydırıcısı ve proje çizgileri burada da çalışır.
 
 | Gerçek veriden | Temsili |
 |---|---|
@@ -58,6 +62,7 @@ Tabandan yakın plan:
 
 - Süsleme ölçüleri değiştirmez: tıklama kartı, liste ve hacimler hep tasarım yüzeyinden hesaplanır.
 - Basamak ve tabanlarda görünen yüzey tasarımdan ortanca **0,10 m**, noktaların %95'inde en çok **0,93 m** ayrılır (döküntü, sedde ve yığınlar yüzünden).
+- Makine, tesis, taş ve bitki modellerini Codex (gpt-6.3-astra) Blender'da yaptı; betikler `ocak/blender/modeller/` altında. Şev yüzünün dokusu Blender'da kırık bloklardan kuruldu (`kaya_yuzu.py`); makinelerin pas, kir ve çizikleri fotoğraf dokusundan gelir.
 - Kamyon ve ekskavatör belirli bir markanın kopyası değildir; ölçüler yaklaşık 100 ve 120 tonluk sınıfa göredir.
 
 **Çizim nerede?** Koordinatlar UTM 50. güney diliminde okunursa Batı Avustralya'da gerçek bir açık ocağın içine düşüyor. Örnek tasarım bugünkü ocağın üstüne bindiği için o noktanın görüntüsü serilmedi; renkler oradan ölçüldü, çevre için ocağın batısındaki çalılık kullanıldı.
@@ -85,7 +90,8 @@ Sınamak için `python ocak/test_cizim.py`; saha görünümü üretildiyse ayrı
 python ocak/indir.py                                  # çizim ve tarama
 python ocak/dokular.py                                # yakın plan dokular ve gökyüzü
 python ocak/uydu.py                                   # uydu görüntüsü
-blender -b --factory-startup -P ocak/blender/araclar.py   # makineler, tesis, taş, bitki
+blender -b --factory-startup -P ocak/blender/kaya_yuzu.py  # basamak yüzü dokusu
+blender -b --factory-startup -P ocak/blender/modeller/kamyon.py   # kazi.py, tesis.py, doga.py, yeralti.py de aynı
 python ocak/saha.py                                   # arazi (2–4 dk)
 python ocak/ikiz.py data/ocak/kaynak/playpit2023.dxf --tarama data/ocak/kaynak/PlaypitSurf.obj --ad "Örnek Açık Ocak" --saha
 ```

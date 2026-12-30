@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projeler · Maden Dijital İkiz</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Archivo;src:url(/yazi/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Archivo;src:url(/yazi/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light;--yuz:#f7f8f8;--yuz2:#eceff0;--murekkep:#1b2224;--soluk:#59656a;--cizgi:#d3d9db;--vurgu:#0b5f59;--uyari:#a63a16;--koyu:#1b2224}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--yuz);color:var(--murekkep);font:14px/1.5 Archivo,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--vurgu)}:focus-visible{outline:2px solid #d9480f;outline-offset:2px}button,input{font:inherit;color:inherit}
+#cubuk{height:44px;background:var(--koyu);color:#e9eeee;display:flex;align-items:center;gap:18px;padding:0 20px;white-space:nowrap}#cubuk b{font-size:15px;font-weight:700}#cubuk a{color:#c8d2d3;text-decoration:none;font-weight:600}#cubuk a:hover,#cubuk a[aria-current]{color:#fff}#cubuk a[aria-current]{box-shadow:0 2px #7fc2b8}
+h1{font-size:20px;line-height:1.2;margin:0}h2{font-size:16px;margin:0 0 8px}p{margin:0 0 10px;max-width:72ch}.not{color:var(--soluk);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:calc(100vh - 44px)}#liste{padding:22px 24px 40px}#yeni{border-left:1px solid var(--cizgi);background:var(--yuz2);padding:22px 20px 40px}
+.bas{display:flex;align-items:center;gap:16px;margin-bottom:14px}.bas input[type=search]{margin-left:auto;width:220px}
+input[type=text],input[type=search]{height:34px;border:1px solid #b7c0c3;border-radius:4px;background:#fff;padding:0 10px;width:100%}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:600;color:var(--soluk);font-size:13px;padding:6px 12px 6px 0;border-bottom:1px solid #aab4b7}td{padding:8px 12px 8px 0;border-bottom:1px solid var(--cizgi);vertical-align:middle}tbody tr:hover{background:var(--yuz2)}
+td:first-child{width:112px}td svg,td img{display:block;width:96px;height:60px;background:#e4e8e8;object-fit:cover}td svg path{fill:none;stroke:#24403d;stroke-width:.8}td a.ad{font-size:15px;font-weight:700;color:var(--murekkep);text-decoration:none}td a.ad:hover{color:var(--vurgu);text-decoration:underline}td .not{display:block}.uy{color:var(--uyari);font-weight:600}
+.sil{border:0;background:none;color:var(--uyari);font-weight:600;cursor:pointer;padding:6px}
+form>*{display:block;margin-bottom:14px}fieldset{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:1fr 1fr}fieldset label{position:relative}fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}fieldset span{display:grid;place-items:center;height:36px;border:1px solid #b7c0c3;background:#fff;font-weight:600}fieldset label:first-of-type span{border-radius:4px 0 0 4px}fieldset label:last-of-type span{border-radius:0 4px 4px 0;border-left:0}fieldset input:checked+span{background:var(--vurgu);border-color:var(--vurgu);color:#fff}fieldset input:focus-visible+span{outline:2px solid #d9480f;outline-offset:2px}
+.et{display:block;font-weight:600;margin-bottom:4px}.sec{position:relative;border:1px dashed #7e8c90;border-radius:4px;background:#fff;padding:14px 12px;text-align:center;overflow-wrap:anywhere}.sec.kucuk{padding:9px 12px}.sec.uste{border-color:var(--vurgu);background:#d5e5e2}.sec input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.sec:focus-within{outline:2px solid #d9480f;outline-offset:2px}
+.ana,.ikinci{display:block;width:100%;height:38px;border-radius:4px;font-weight:700;cursor:pointer;border:1px solid var(--vurgu);background:var(--vurgu);color:#fff}.ikinci{background:none;color:var(--vurgu);border-color:#9fb3b0;font-weight:600;margin-bottom:6px;height:34px}.ana:disabled,.ikinci:disabled{opacity:.5;cursor:default}
+#durum{border-left:3px solid var(--vurgu);background:#fff;padding:10px 12px}#durum.hata{border-color:var(--uyari);color:var(--uyari)}progress{width:100%;accent-color:var(--vurgu);display:block;margin-top:8px}
+details{border-top:1px solid #c6cecf;padding-top:10px}summary{cursor:pointer;font-weight:600}details ul{padding-left:18px;margin:8px 0}code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#dfe5e5;padding:1px 4px}
+@media(max-width:900px){main{grid-template-columns:1fr}#yeni{border:0;border-top:1px solid var(--cizgi)}#liste{padding:18px 14px}.gizle{display:none}.bas input[type=search]{width:130px}}
+</style>
+</head>
+<body>
+<header id="cubuk"><b>Maden Dijital İkiz</b><a href="/" aria-current="page">Projeler</a><a href="/kaynaklar">Kaynaklar ve varsayımlar</a></header>
+<main>
+<section id="liste">
+ <div class="bas"><h1>Projeler</h1><input type="search" id="ara" placeholder="Proje ara" aria-label="Proje ara"></div>
+ <table><thead><tr><th>Plan</th><th>Proje</th><th class="gizle">Tür</th><th class="gizle">Ölçü</th><th class="gizle">Tarih</th><th><span hidden>İşlem</span></th></tr></thead><tbody id="govde">
+  <tr data-ara="örnek maden playpit2023"><td><img src="/resim/acik-ocak-saha.jpg" alt=""></td><td><a class="ad" href="/maden">Örnek Maden</a><span class="not">playpit2023.dxf, ornek_yeralti.dxf · güncel taramayla</span></td><td class="gizle">Açık ocak ve yeraltı</td><td class="gizle">50 m derin ocak, 3 katlı yeraltı</td><td class="gizle">Örnek</td><td></td></tr>
+ </tbody></table>
+ <p class="not" id="bos" style="margin-top:14px" hidden></p>
+</section>
+<aside id="yeni"><h2>Yeni proje</h2>
+ <form id="form">
+  <fieldset><legend class="et">Çizimin türü</legend><label><input type="radio" name="tur" value="ocak" checked><span>Açık ocak</span></label><label><input type="radio" name="tur" value="yeralti"><span>Yeraltı</span></label></fieldset>
+  <div><span class="et">Çizim (DXF)</span><div class="sec"><b id="dosyaAd">Dosyayı bırakın veya seçin</b><input type="file" id="dosya" accept=".dxf" aria-label="DXF çizimi seç"></div></div>
+  <div id="taramaK"><span class="et">Güncel tarama (OBJ, isteğe bağlı)</span><div class="sec kucuk"><span id="taramaAd">Yüzey dosyası seçin</span><input type="file" id="tarama" accept=".obj" aria-label="OBJ taraması seç"></div><p class="not" style="margin:4px 0 0">Çizimle aynı koordinat sisteminde olmalı.</p></div>
+  <label><span class="et">Proje adı (isteğe bağlı)</span><input type="text" id="ad" maxlength="80" autocomplete="off"></label>
+  <button class="ana" id="olustur" disabled>Modeli oluştur</button>
+  <div id="durum" role="status" hidden></div>
+  <div><span class="et">Örnekle deneyin</span><button type="button" class="ikinci" data-ornek="ocak2" data-tur="ocak">Açık ocak çizimi</button><button type="button" class="ikinci" data-ornek="yeralti" data-tur="yeralti">Yeraltı çizimi</button></div>
+ </form>
+ <details><summary>Çizim nasıl hazırlanmalı?</summary><ul><li><b>Açık ocak:</b> basamak, şev ve yol çizgileri kotlu olmalı ve kapalı alanlar oluşturmalı.</li><li><b>Yeraltı:</b> galerilerin taban orta çizgisi kotlu çizilmeli.</li><li><b>Galeri kesiti</b> katman adının sonuna yazılır: <code>RAMPA_5.5x5.8</code>, kuyu için <code>KUYU_D4</code>. Yoksa 5×5 m kabul edilir.</li><li><b>Üretim odası:</b> kalınlık verilmiş kapalı çizgi. Katman adında <code>KAZILDI</code> geçerse boşluk açılır.</li></ul><p class="not">Örnek dosyalar: <a href="/ornek/ocak.dxf">açık ocak</a>, <a href="/ornek/yeralti.dxf">yeraltı</a>. Dosyalar bu bilgisayardan çıkmaz; toplam en çok 40 MB.</p></details>
+</aside>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),durum=$("#durum"),form=$("#form"),TUR={ocak:"Açık ocak",yeralti:"Yeraltı"};let calisiyor=false;
+const oge=(ad,sinif,metin)=>{const e=document.createElement(ad);if(sinif)e.className=sinif;if(metin!==undefined)e.textContent=metin;return e};
+async function listele(){let l;try{const r=await fetch("/projeler");if(!r.ok)throw 0;l=await r.json()}catch{$("#bos").hidden=false;$("#bos").textContent="Proje listesi okunamadı. Sunucu penceresi açık mı?";return}
+ document.querySelectorAll("#govde tr[data-no]").forEach(e=>e.remove());l.forEach(p=>{const r=oge("tr"),a=oge("a","ad",p.ad),h=[0,1,2,3,4,5].map(i=>oge("td",i>1&&i<5?"gizle":""));r.dataset.no=p.no;r.dataset.ara=`${p.ad} ${p.dosya}`.toLocaleLowerCase("tr");a.href=p.adres;
+  const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),y=document.createElementNS("http://www.w3.org/2000/svg","path");s.setAttribute("viewBox","0 0 96 60");s.setAttribute("aria-hidden","true");y.setAttribute("d",p.cizim);s.append(y);h[0].append(s);
+  h[1].append(a,oge("span","not",[p.dosya,p.tarama].filter(Boolean).join(", ")));if(p.uyari.length){const u=oge("span","uy",`${p.uyari.length} çizim uyarısı`);u.title=p.uyari.join("\n");h[1].append(u)}h[2].textContent=TUR[p.tur]||"";h[3].textContent=p.ozet;h[4].textContent=new Date(p.tarih*1000).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  const b=oge("button","sil","Sil");b.setAttribute("aria-label",p.ad+" projesini sil");b.onclick=async()=>{if(!confirm(`"${p.ad}" projesi kalıcı olarak silinsin mi?`))return;const c=await fetch("/sil/"+p.no,{method:"POST"}).catch(()=>null);if(c&&c.ok)listele();else alert("Proje silinemedi.")};h[5].append(b);r.append(...h);$("#govde").append(r)});suz()}
+function suz(){const q=$("#ara").value.trim().toLocaleLowerCase("tr");let n=0;document.querySelectorAll("#govde tr").forEach(r=>{r.hidden=!r.dataset.ara.includes(q);n+=!r.hidden});$("#bos").hidden=n>0;$("#bos").textContent="Aramaya uyan proje yok."}$("#ara").oninput=suz;
+function hazirla(){$("#taramaK").hidden=form.tur.value!=="ocak";$("#dosyaAd").textContent=$("#dosya").files[0]?.name||"Dosyayı bırakın veya seçin";$("#taramaAd").textContent=$("#tarama").files[0]?.name||"Yüzey dosyası seçin";$("#olustur").disabled=calisiyor||!$("#dosya").files[0]}form.onchange=hazirla;
+async function gonder(ek,ad){if(calisiyor)return;calisiyor=true;const d=new FormData();d.append("tur",ek.tur||form.tur.value);if(ek.ornek)d.append("ornek",ek.ornek);else{d.append("dosya",$("#dosya").files[0]);if($("#tarama").files[0]&&form.tur.value==="ocak")d.append("tarama",$("#tarama").files[0]);d.append("ad",$("#ad").value)}
+ form.querySelectorAll("button").forEach(b=>b.disabled=true);durum.hidden=false;durum.className="";durum.textContent=`${ad} işleniyor. Büyük yeraltı ağları bir dakikayı bulabilir.`;durum.append(oge("progress"));
+ try{const r=await fetch("/dene",{method:"POST",body:d}),j=await r.json().catch(()=>({hata:r.status===413?"Dosyalar 40 MB sınırını aşıyor.":"Sunucu yanıtı okunamadı."}));durum.textContent="";
+  if(!r.ok){durum.className="hata";durum.textContent=j.hata}else{const a=oge("a","","Modeli aç");a.href=j.adres;durum.append(oge("b","",j.ozet),oge("br"),a);if(j.uyari.length){const u=oge("ul");j.uyari.forEach(q=>u.append(oge("li","",q)));durum.append(u)}if(!ek.ornek)form.reset();listele();a.focus()}}
+ catch{durum.className="hata";durum.textContent="Sunucuya ulaşılamadı. baslat.bat penceresi açık mı?"}
+ calisiyor=false;form.querySelectorAll("button").forEach(b=>b.disabled=false);hazirla()}
+form.onsubmit=e=>{e.preventDefault();if($("#dosya").files[0])gonder({},$("#dosya").files[0].name)};
+document.querySelectorAll(".sec").forEach(b=>{["dragenter","dragover"].forEach(o=>b.addEventListener(o,()=>b.classList.add("uste")));["dragleave","drop"].forEach(o=>b.addEventListener(o,()=>b.classList.remove("uste")))});
+document.querySelectorAll("[data-ornek]").forEach(q=>q.onclick=()=>gonder({ornek:q.dataset.ornek,tur:q.dataset.tur},q.textContent));
+hazirla();listele();
+</script>
+</body>
+</html>

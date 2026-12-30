@@ -1,9 +1,11 @@
 """Ocak çiziminden tek dosyalık 3B ikiz üretir: python ocak/ikiz.py cizim.dxf [--tarama yuzey.obj] [--ad "Ocak adı"]"""
-import argparse, base64, json
+import argparse, base64, hashlib, json, sys
 from pathlib import Path
 import numpy as np
 import shapely as sh
 import cizim, tarama
+
+sys.path.append(str(Path(__file__).parents[1] / "yeralti"))
 
 BURASI = Path(__file__).parent
 ZEMIN_PAYI = 200     # m, ocağın çevresinde çizilen düz arazi
@@ -58,7 +60,30 @@ def saha_eki():
             (BURASI / "saha.js").read_text("utf-8"))
 
 
-def sayfa(v, saha=("", "const Saha=null;")):
+def yeralti_eki(v, yol, ornek=False):
+    """v'ye yeraltı çizimini ekler; (yazılar, dokular) sayfa eklerini döndürür."""
+    import galeri, paket
+    c, oda, atlanan = galeri.oku(yol)
+    ag = galeri.kur(c, oda, v["kaynak"] if v else None)
+    if atlanan:
+        ag.uyari.append("Okunmayan öğeler: " + ", ".join(f"{n} {t}" for t, n in atlanan.items()))
+    if v is None:                    # yalnız yeraltı: sayfanın beklediği boş ocak
+        d = np.vstack([g.cizgi for g in ag.galeriler])
+        ust, alt = float(d[:, 2].max()), float(d[:, 2].min())
+        v = {"ocak": False, "kaynak": ag.kaynak.tolist(), "alt": alt, "ust": max(ust, alt + 1), "uyari": [], "alan": 0, "sinir": [*d[:, :2].min(0), *d[:, :2].max(0)],
+             "nokta": "", "ucgen": "", "ucgenOge": "", "cizgi": [], "oge": [], "kirinti": 1, "kotlar": [alt, alt + 1], "hacim": [0, 0], "dilim": [], "duzlem": "", "zemin": ""}
+    yer = BURASI.parent / "yeralti"
+    oz = hashlib.sha256(b"".join(Path(q).read_bytes() for q in (yol, yer / "galeri.py", yer / "paket.py")) + repr((v["kaynak"], ornek)).encode()).hexdigest()[:16]
+    sak = BURASI.parent / f"data/yeralti/onbellek/{oz}.json"          # aynı çizim için pahalı yüzey hesabı bir kez yapılır
+    if not sak.exists():
+        sak.parent.mkdir(parents=True, exist_ok=True)
+        sak.write_text(json.dumps(paket.paket(ag, v["ust"], ornek), default=float), "utf-8")
+    v["yeralti"] = json.loads(sak.read_text("utf-8")) | {"dosya": Path(yol).name, "uyari": ag.uyari}
+    doku, model = paket.ekler(ornek)
+    return v, f'<script>self.YER_DOKU={json.dumps(doku)};\n{model}</script>'
+
+
+def sayfa(v, saha=("", "const Saha=null;"), yer=""):
     film = BURASI.parent / "film/lib"
     s = (BURASI / "sablon.html").read_text("utf-8")
     for ad, icerik in {
@@ -66,22 +91,46 @@ def sayfa(v, saha=("", "const Saha=null;")):
         "%YAZI%": base64.b64encode((film / "archivo.woff2").read_bytes()).decode(),
         "%YAZI_EK%": base64.b64encode((film / "archivo-ext.woff2").read_bytes()).decode(),
         "%THREE%": (film / "three.min.js").read_text("utf-8"),
-        "%SAHA_VERI%": saha[0],
+        "%SAHA_VERI%": saha[0] + yer,
+        "%MODEL_ORTAK%": (BURASI / "model.js").read_text("utf-8"),
+        "%GEZ%": (BURASI / "gez.js").read_text("utf-8"),
+        "%YERALTI_PANO%": (BURASI.parent / "yeralti/pano.js").read_text("utf-8"),
+        "%YERALTI%": (BURASI.parent / "yeralti/yeralti.js").read_text("utf-8"),
+        "%HESAP%": (BURASI / "hesap.js").read_text("utf-8"),
+        "%MUHENDIS%": (BURASI / "muhendis.js").read_text("utf-8"),
         "%SAHA%": saha[1],
-        "%VERI%": json.dumps(v, ensure_ascii=False).replace("</", "<\\/"),
+        "%VERI%": json.dumps(v, ensure_ascii=False).replace("<", "\\u003c"),
     }.items():
         s = s.replace(ad, icerik)
     return s
 
 
+def yenile(yol):
+    """Sayfadaki veri ve modelleri koruyup yalnız arayüzü yeniden yazar; Blender veya data/ gerekmez."""
+    s = Path(yol).read_text("utf-8")
+    bas = '<script id="veri" type="application/json">'
+    a = s.index(bas) + len(bas)
+    b = s.index("</script>", a)
+    ek = s[b + len("</script>"):s.index('<script>\n"use strict";\nconst V=', b)].strip("\n")
+    saha = (ek, (BURASI / "saha.js").read_text("utf-8")) if 'id="sahaVeri"' in ek else (ek, "const Saha=null;")
+    Path(yol).write_text(sayfa(json.loads(s[a:b]), saha), "utf-8", newline="\n")
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__)
-    a.add_argument("cizim")
+    a.add_argument("cizim", nargs="?")
+    a.add_argument("--yenile", action="store_true", help="var olan sayfanın verisini koruyup arayüzünü günceller")
     a.add_argument("--tarama")
     a.add_argument("--ad")
     a.add_argument("--saha", action="store_true", help="örnek ocağın gerçekçi saha görünümünü ekler (önce saha.py)")
+    a.add_argument("--yeralti", help="ocağın altındaki yeraltı çizimi (DXF)")
     a.add_argument("--cikti", default=BURASI / "ikiz.html")
-    a = a.parse_args()
+    ayrac, a = a, a.parse_args()
+    if a.yenile:
+        yenile(a.cikti)
+        return print("yenilendi:", a.cikti)
+    if not a.cizim:
+        ayrac.error("çizim dosyası gerekli")
     try:
         cizgiler, atlanan = cizim.oku(a.cizim)
         o = cizim.kur(cizgiler)
@@ -90,7 +139,10 @@ def main():
     if atlanan:
         o.uyari.append("Okunmayan öğeler: " + ", ".join(f"{n} {t}" for t, n in atlanan.items()))
     v = veri(o, a.ad or Path(a.cizim).stem, Path(a.cizim).name, a.tarama)
-    Path(a.cikti).write_text(sayfa(v, saha_eki()) if a.saha else sayfa(v), "utf-8")
+    yer = ""
+    if a.yeralti:
+        v, yer = yeralti_eki(v, a.yeralti, a.saha)
+    Path(a.cikti).write_text(sayfa(v, saha_eki(), yer) if a.saha else sayfa(v, yer=yer), "utf-8")
     for g in sorted(o.ogeler, key=lambda g: (-g.ust, g.tur)):
         if g.alan >= cizim.KIRINTI:
             print(f"{g.ad:18}{g.alan:10.0f} m2  " + "  ".join(f"{k}={d:.2f}" for k, d in g.olcu.items()))

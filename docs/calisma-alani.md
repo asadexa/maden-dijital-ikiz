@@ -1,0 +1,30 @@
+# Mühendislik çalışma alanı
+
+`baslat.bat` ile `http://127.0.0.1:8080` açılır. İlk açılışta gereken paketleri ve örnek çizimleri kendisi indirir; bunun için yalnız [Python 3.12](https://www.python.org/downloads/) ve internet gerekir, birkaç dakika sürer. Yalnız bu bilgisayardan erişilir; dosyalar dışarı gönderilmez.
+
+## Ne yapar?
+
+| Bölüm | İçerik | Çıktı |
+|---|---|---|
+| Projeler | DXF ve isteğe bağlı OBJ taraması yükleme, arama, silme. Projeler elle silinene kadar `data/denemeler/` altında kalır | |
+| Araçlar | Nokta (N), mesafe ve eğim (M), alan (A), kesit (K); çizim köşesini yakalama; canlı koordinat | CSV |
+| Kesit | Tasarım, tarama ve galeriler tek profilde; genel şev açısı; paralel kaydırma; düşey abartı | CSV, DXF |
+| Hacim ve tonaj | Kot dilimine göre kazı, tonaj, kamyon seferi, kalan iş | CSV |
+| Tasarım denetimi | Yol eğimi ve genişliği, şev, basamak, rampa, hava hızı, kaçış yolu | CSV |
+| Tarama farkı | Tolerans içi, fazla kazı, kalan; öğe öğe döküm ve dağılım | CSV |
+| Rapor | Görünüm, kesit, tablolar ve varsayımlar | Yazıcı, PDF |
+
+Ölçümler ve sınır değerler o tarayıcıda saklanır; başka bilgisayara veya tarayıcıya taşınmaz.
+
+## Yöntem ve sınırlar
+
+- Yol genişliği (en geniş kamyon × 3,5) ve %10 eğim başlangıç değerlerinin kaynağı uygulamadaki "Kaynaklar ve varsayımlar" sayfasındadır. Bütün sınırlar örnektir.
+- Tarama farkı düşey ölçülür; dik şevde küçük yatay kayma büyük görünür. Hizalama yapılmaz.
+- Genel şev açısı kesit düzlemindeki görünen açıdır; kesit şeve dik çizilmelidir.
+- Şev duraylılığı, cevher ve dekapaj ayrımı, kazı takvimi hesaplanmaz.
+
+## Geliştirme
+
+- Hesaplar `ocak/hesap.js`, arayüz `ocak/muhendis.js` ve `ocak/sablon.html`.
+- Arayüz değişince örnek sayfa Blender veya `data/` gerekmeden yenilenir: `python ocak/ikiz.py --yenile`. Önceden yüklenmiş projeler eski arayüzle kalır; çizimi yeniden yükleyin.
+- Testler: `node ocak/test_hesap.js`, `python web/test_sunucu.py`, `python ocak/test_cizim.py`, `python yeralti/test_galeri.py`.
