@@ -1,4 +1,4 @@
-"""Ana sayfadaki "Kaynaklar" bölümünün görsellerini gerçek girdi dosyalarından üretir -> docs/kaynak/"""
+""""Kaynaklar ve varsayımlar" sayfasının görsellerini gerçek girdi dosyalarından üretir -> docs/kaynak/"""
 import sys
 from pathlib import Path
 import matplotlib

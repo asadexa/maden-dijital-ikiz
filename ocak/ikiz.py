@@ -96,22 +96,41 @@ def sayfa(v, saha=("", "const Saha=null;"), yer=""):
         "%GEZ%": (BURASI / "gez.js").read_text("utf-8"),
         "%YERALTI_PANO%": (BURASI.parent / "yeralti/pano.js").read_text("utf-8"),
         "%YERALTI%": (BURASI.parent / "yeralti/yeralti.js").read_text("utf-8"),
+        "%HESAP%": (BURASI / "hesap.js").read_text("utf-8"),
+        "%MUHENDIS%": (BURASI / "muhendis.js").read_text("utf-8"),
         "%SAHA%": saha[1],
-        "%VERI%": json.dumps(v, ensure_ascii=False).replace("</", "<\\/"),
+        "%VERI%": json.dumps(v, ensure_ascii=False).replace("<", "\\u003c"),
     }.items():
         s = s.replace(ad, icerik)
     return s
 
 
+def yenile(yol):
+    """Sayfadaki veri ve modelleri koruyup yalnız arayüzü yeniden yazar; Blender veya data/ gerekmez."""
+    s = Path(yol).read_text("utf-8")
+    bas = '<script id="veri" type="application/json">'
+    a = s.index(bas) + len(bas)
+    b = s.index("</script>", a)
+    ek = s[b + len("</script>"):s.index('<script>\n"use strict";\nconst V=', b)].strip("\n")
+    saha = (ek, (BURASI / "saha.js").read_text("utf-8")) if 'id="sahaVeri"' in ek else (ek, "const Saha=null;")
+    Path(yol).write_text(sayfa(json.loads(s[a:b]), saha), "utf-8", newline="\n")
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__)
-    a.add_argument("cizim")
+    a.add_argument("cizim", nargs="?")
+    a.add_argument("--yenile", action="store_true", help="var olan sayfanın verisini koruyup arayüzünü günceller")
     a.add_argument("--tarama")
     a.add_argument("--ad")
     a.add_argument("--saha", action="store_true", help="örnek ocağın gerçekçi saha görünümünü ekler (önce saha.py)")
     a.add_argument("--yeralti", help="ocağın altındaki yeraltı çizimi (DXF)")
     a.add_argument("--cikti", default=BURASI / "ikiz.html")
-    a = a.parse_args()
+    ayrac, a = a, a.parse_args()
+    if a.yenile:
+        yenile(a.cikti)
+        return print("yenilendi:", a.cikti)
+    if not a.cizim:
+        ayrac.error("çizim dosyası gerekli")
     try:
         cizgiler, atlanan = cizim.oku(a.cizim)
         o = cizim.kur(cizgiler)

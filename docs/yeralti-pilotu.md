@@ -10,7 +10,7 @@ Tarih: 30 Aralık 2026
 ## Çalıştırma
 
 `baslat.bat` dosyasına çift tıkla; tarayıcıda `http://127.0.0.1:8080` açılır. Yalnız bu bilgisayardan erişilir, yüklenen çizim dışarı gönderilmez.
-Ana sayfanın altındaki "Kaynaklar ve referanslar" bölümü, kullanılan çizim, tarama, uydu görüntüsü ve dokuları kaynak ve lisanslarıyla gösterir.
+"Kaynaklar ve varsayımlar" sayfası, kullanılan çizim, tarama, uydu görüntüsü ve dokuları kaynak ve lisanslarıyla gösterir.
 `ocak/ikiz.html` (33 MB) sunucu olmadan da çift tıklayınca açılır; o zaman yalnız çizim yükleme çalışmaz.
 
 ## Yeraltı çizimi nasıl olmalı?

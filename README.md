@@ -8,14 +8,15 @@ RGB veya 360° videodan ölçülebilir ve fotogerçekçi 3B maden modelleri üre
 - [Açık veri, CAD entegrasyonu ve pilot planı](docs/veri-ve-pilot-plani.md): veri kümeleri, plan–gerçek karşılaştırması, saha adayları
 - [Pilot 1 sonucu](docs/pilot1-sonuc.md): video ile DXF planının karşılaştırılması
 - [Açık ocak pilotu](docs/acik-ocak-pilotu.md): kotlu 2B çizimden ölçülebilir 3B ocak ve gerçekçi saha görünümü; `ocak/ikiz.html` çift tıklayınca açılır
-- [Birleşik maden pilotu](docs/yeralti-pilotu.md): açık ocak + altındaki yeraltı madeni; `baslat.bat` ile açılan web sayfasında kendi DXF çizimin de denenir
+- [Birleşik maden pilotu](docs/yeralti-pilotu.md): açık ocak + altındaki yeraltı madeni
+- [Mühendislik çalışma alanı](docs/calisma-alani.md): `baslat.bat` ile açılır; kendi DXF çizimini ve taramanı yükle, ölç, kesit al, denetle, raporla
 - [Tanıtım filmi](film/README.md): dijital ikiz ve VR eğitim vizyonunu anlatan WebGL film
 - [Tünel pilotu](docs/tunel-pilotu.md): gerçek, karanlık bir maden galerisinde deneme
 
 ## Klasörler
 
 - `pilot1/`: otopark pilotu (video + DXF) · `tunel/`: karanlık galeri pilotu · `bulut/`: Kaggle/Modal eğitimleri
-- `film/`: tanıtım filmi · `ocak/`: 3B açık ocak sayfası · `yeralti/`: çizimden 3B galeri ağı · `web/`: deneme sayfası ve yerel sunucu
+- `film/`: tanıtım filmi · `ocak/`: 3B açık ocak sayfası · `yeralti/`: çizimden 3B galeri ağı · `web/`: proje listesi ve yerel sunucu
 - `data/` depoda yoktur (veri kümeleri ve ara ürünler)
 
 ## Lisans uyarısı
