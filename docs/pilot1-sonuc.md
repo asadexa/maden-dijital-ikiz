@@ -4,7 +4,7 @@ Tarih: 29 Aralık 2026 · Veri: Hilti-Trimble-Oxford 2026, `floor_UG1_2025-12-03
 
 ## Sonuç
 
-**Fikir ilk kayıtta çalıştı, ama hiç görmediği ikinci kayıtta başarısız oldu ([aşağıda](#tarafsız-sınav-başarısız)).** Aşağıdaki tablo yalnız ilk kayda aittir. Yeraltı otoparkında 119 m'lik bir yürüyüşün 360° videosu, DXF planıyla aynı koordinatta üst üste getirilebildi. Beş ölçütün dördü geçildi.
+**Kamera yolu hiç görülmemiş bir kayıtta da çalışıyor (5,8 cm); plan karşılaştırması ise hâlâ çok fazla yanlış uyarı veriyor (%40).** İlk tarafsız sınav başarısızdı, düzeltmelerden sonraki ikincisi kısmen geçti ([aşağıda](#ikinci-tarafsız-sınav-kısmen-geçti)). Aşağıdaki tablo yalnız ilk kayda aittir. Yeraltı otoparkında 119 m'lik bir yürüyüşün 360° videosu, DXF planıyla aynı koordinatta üst üste getirilebildi. Beş ölçütün dördü geçildi.
 
 | Ölçüt | Hedef | Sonuç | |
 |---|---|---|---|
@@ -54,7 +54,26 @@ Aynı katın `2025-06-18_run_1` kaydı, hiçbir ayar değiştirilmeden işlendi 
 
 - **Kural değişikliği, üçüncü kayıt açılmadan yapıldı:** Sabit 4 nokta yerine en fazla 40 m'de bir kontrol noktası. Bu kayıt 222 m, ilki 119 m olduğu için sabit sayı adil bir karşılaştırma vermiyordu. Aynı kuralla ilk kayıt 4,1 cm.
 - **Reddedilen hipotez, kayan perde (rolling shutter):** Yayımlanan 31 ms okuma süresi ve jiroskopla satır satır düzeltme denendi. Kalan hata azalmadı, arttı (60 derece/s üzerinde 3,6'dan 9,5 açı dakikasına). Modelin kareler arası dönüşü jiroskopla zaten 0,15 derece içinde uyumlu. Test, elenmiş gözlemlerle yapıldığı için kesin değildir; düzeltme kullanılmadı.
-- Sırada: kod dondurulup üçüncü kayıtta (`2025-12-02_run_2`) tek seferlik tarafsız sınav.
+
+## İkinci tarafsız sınav: kısmen geçti
+
+Kod donduruldu ([parmak izi](pilot1-dondurma.txt), sınavdan sonra yeniden doğrulandı) ve hiç açılmamış `2025-12-02_run_2` kaydı **bir kez** işlendi. [Tam çıktı](pilot1-sinav-rapor.txt).
+
+| Ölçüt | Hedef | Bilinen kayıtlar (1 / 2) | **Tarafsız sınav** | |
+|---|---|---|---|---|
+| Hizalanan kare | ≥%90 | %100 / %100 | %98 (940/961) | ✅ |
+| Yol hatası, ~40 m'de bir kontrol noktası | ≤10 cm | 3,5 / 8,2 cm | **5,8 cm** | ✅ |
+| Yol hatası, toplam 4 kontrol noktası | ≤10 cm | 3,5 / 16,4 cm | 9,7 cm | ✅ |
+| 20 cm kaydırmayı yakalama (kolon / duvar) | ≥%70 | 75/84 · 83/83 | %78 / %76 | ✅ |
+| 50 cm kaydırmayı yakalama (kolon / duvar) | ≥%90 | 100/98 · 100/86 | %97 / **%85** | ⚠️ duvarda kaldı |
+| Değiştirilmemiş planda sapma uyarısı | ≤%10 | %14 / %24 | **%40** (82 kararın 33'ü) | ❌ |
+
+![Sınav haritası](pilot1-sinav-harita.png)
+
+- **Kamera yolu genelleşti:** Yol 18 parçaya kopmuştu; yöntem parçaları kendisi birleştirdi.
+- **Plan karşılaştırması henüz güvenilir değil:** 92 öğenin 49'u uyumlu, 33'ü sapma uyarısı, 10'u belirsiz. Bu hâliyle bir mühendise çok fazla gereksiz uyarı verir.
+- **Olası neden (haritadan gözlem, henüz sınanmadı):** Uyarıların önemli kısmı odaların çevresinde ve duvar kalınlığı kadar (20-44 cm). Kamera bu kayıtta duvarların iki yanından da geçti; hangi yüzün göründüğünü seçen kural yanlış yüzü seçiyor olabilir.
+- Bu kayıt artık "bilinen" sayılır. Düzeltme sonrası yeni bir tarafsız sınav için başka bir kayıt gerekir.
 
 ## Bu sonucun sınırları
 

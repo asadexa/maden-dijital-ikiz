@@ -1,0 +1,175 @@
+
+=== kareler (0s)
+dönüş hızı: medyan 26, en büyük 151 derece/s
+961 kare çifti; 674 tanesi dönüş nedeniyle sık
+
+
+=== sfm (30s)
+feature_extractor: 70s
+feature_extractor: 141s
+rig_configurator: 189s
+sequential_matcher: 1041s
+matches_importer: 1928s
+global_mapper: 2573s
+
+
+=== yeniden_bagla (2606s)
+sağlam parçalar: [(0, 61), (62, 62), (63, 63), (64, 64), (65, 65), (66, 74), (75, 75), (76, 76), (77, 77), (78, 78), (79, 79), (80, 80), (81, 81), (82, 82), (83, 566), (567, 869), (870, 870), (871, 960)]
+484 kareden başlanıyor
+940 kare bağlı, 5753s; parçalar: [(0, 960)]
+
+
+=== iyilestir (8381s)
+önce  [ 4.653015e+02  4.653230e+02  7.300456e+02  7.201427e+02  2.580000e-02
+ -1.090000e-02 -1.700000e-03  1.000000e-04]
+önce  [ 4.654363e+02  4.654720e+02  7.334364e+02  7.187409e+02  2.470000e-02
+ -1.080000e-02 -1.600000e-03  1.000000e-04]
+elenen gözlem 0, kalan nokta 210880, yansıtma hatası 0.898
+tur 1: 399s
+elenen gözlem 16725, kalan nokta 209116, yansıtma hatası 0.749
+tur 2: 850s
+elenen gözlem 129425, kalan nokta 203754, yansıtma hatası 0.574
+tur 3: 1282s
+elenen gözlem 9538, kalan nokta 203400, yansıtma hatası 0.549
+sonra [ 4.670461e+02  4.659606e+02  7.338714e+02  7.202820e+02  3.150000e-02
+ -2.240000e-02  4.900000e-03 -1.100000e-03]
+sonra [ 4.665049e+02  4.657406e+02  7.337109e+02  7.202947e+02  3.160000e-02
+ -2.150000e-02  4.100000e-03 -1.000000e-03]
+hizalanan kare: 940/961 (%98)  nokta: 203400
+tüm referansla hizalı: RMSE 6.8 cm, en büyük 16.2 cm, ölçek 1.1954
+4 istasyon, diğer 926 karede: RMSE 9.7 cm, en büyük 22.0 cm
+6 istasyon, diğer 924 karede: RMSE 6.9 cm, en büyük 17.3 cm
+
+
+=== yorunge (9668s)
+hizalanan kare: 940/961 (%98)  nokta: 203400
+tüm referansla hizalı: RMSE 6.8 cm, en büyük 16.2 cm, ölçek 1.1954
+4 istasyon, diğer 926 karede: RMSE 9.7 cm, en büyük 22.0 cm
+6 istasyon, diğer 924 karede: RMSE 6.9 cm, en büyük 17.3 cm
+süreklilik: en büyük adım medyanın 3.7 katı (kare 755)
+
+
+=== yogun (9669s)
+hizalanan kare: 940/961 (%98)  nokta: 203400
+tüm referansla hizalı: RMSE 6.8 cm, en büyük 16.2 cm, ölçek 1.1954
+4 istasyon, diğer 926 karede: RMSE 9.7 cm, en büyük 22.0 cm
+6 istasyon, diğer 924 karede: RMSE 6.9 cm, en büyük 17.3 cm
+1256 görünüm
+patch_match_stereo: 22188s
+
+
+=== birlestir (31895s)
+10 istasyon (~36 m arayla), hata dağıtılmış: diğer karelerde RMSE 5.8 cm, en büyük 15.3 cm
+12804304 tutarlı nokta 1256 görünümden
+7991841 nokta (2 cm seyreltme)
+
+
+=== sonuc (31955s)
+130121 nokta, eşik 15 cm
+
+DEĞİŞTİRİLMEMİŞ PLAN
+  kolon ( 58.2, 62.6) yola 4.2 m: uygun    fark  11 cm (+4,-11) nokta 2584.0 belirginlik 1.56
+  kolon ( 66.9, 62.6) yola 3.7 m: uygun    fark  14 cm (-1,-13) nokta 2094.0 belirginlik 1.33
+  kolon ( 66.9, 38.3) yola 7.6 m: belirsiz fark  17 cm (-10,-14) nokta 2192.0 belirginlik 1.25
+  kolon ( 49.5, 38.3) yola 1.6 m: uygun    fark  10 cm (+6,-9) nokta 3507.0 belirginlik 1.86
+  kolon ( 58.2, 38.3) yola 4.8 m: uygun    fark   9 cm (-2,-9) nokta 2883.0 belirginlik 1.73
+  kolon ( 66.9, 23.1) yola 1.6 m: uygun    fark   4 cm (-1,-4) nokta 1452.0 belirginlik 1.44
+  kolon ( 75.5, 23.1) yola 1.9 m: belirsiz fark  10 cm (-1,-10) nokta 2168.0 belirginlik 1.27
+  kolon ( 82.6, 59.1) yola 1.6 m: sapma    fark  15 cm (+6,-14) nokta 3191.0 belirginlik 1.67
+  kolon ( 75.5, 62.6) yola 1.1 m: uygun    fark  12 cm (+3,-11) nokta 2241.0 belirginlik 1.51
+  kolon ( 75.5, 54.0) yola 4.9 m: belirsiz fark  17 cm (+12,-12) nokta 1688.0 belirginlik 1.14
+  kolon ( 75.5, 47.0) yola 6.0 m: uygun    fark  15 cm (+10,-11) nokta 2464.0 belirginlik 1.78
+  kolon ( 75.5, 38.3) yola 4.7 m: belirsiz fark  22 cm (-21,-7) nokta 1236.0 belirginlik 1.06
+  kolon ( 82.6, 67.8) yola 1.9 m: belirsiz fark  31 cm (-24,-20) nokta 1930.0 belirginlik 1.17
+  kolon ( 66.9, 30.5) yola 5.2 m: uygun    fark   9 cm (-2,-9) nokta 2476.0 belirginlik 1.64
+  kolon ( 58.2, 30.5) yola 1.9 m: uygun    fark   7 cm (-5,-5) nokta 2434.0 belirginlik 1.50
+  kolon ( 75.5, 30.5) yola 5.0 m: sapma    fark  16 cm (+6,-15) nokta 2113.0 belirginlik 1.39
+  kolon ( 82.6, 41.7) yola 2.2 m: sapma    fark  19 cm (+11,-15) nokta 770.0 belirginlik 1.35
+  kolon ( 82.6, 33.0) yola 2.2 m: belirsiz fark  12 cm (+0,-12) nokta 1096.0 belirginlik 1.17
+  kolon ( 82.6, 24.3) yola 2.6 m: uygun    fark  10 cm (+0,-10) nokta 1999.0 belirginlik 1.54
+  kolon ( 82.6, 18.3) yola 2.6 m: uygun    fark   8 cm (-1,-7) nokta 2042.0 belirginlik 1.76
+  kolon ( 58.2, 23.1) yola 4.8 m: uygun    fark   2 cm (+2,+1) nokta 2052.0 belirginlik 1.43
+  kolon ( 66.9, 54.0) yola 2.2 m: sapma    fark  27 cm (-26,-8) nokta 2595.0 belirginlik 1.32
+  kolon ( 66.9, 47.0) yola 3.6 m: uygun    fark  10 cm (-6,-8) nokta 3421.0 belirginlik 1.76
+  kolon ( 49.5, 30.5) yola 4.1 m: uygun    fark  13 cm (+11,-6) nokta 1898.0 belirginlik 1.47
+  kolon ( 40.8, 54.0) yola 3.9 m: belirsiz fark  68 cm (-25,-63) nokta 1333.0 belirginlik 1.02
+  kolon ( 82.6, 55.7) yola 2.3 m: sapma    fark  18 cm (+5,-17) nokta 2363.0 belirginlik 1.71
+  kolon ( 82.6, 45.1) yola 1.2 m: sapma    fark  16 cm (+4,-16) nokta 1528.0 belirginlik 1.40
+  duvar ( 43.5, 48.9) boy  5.1 m yola 1.4 m: sapma    fark -20 cm nokta 2422
+  duvar ( 59.9, 53.8) boy  3.0 m yola 1.5 m: sapma    fark +32 cm nokta 2653
+  duvar ( 61.8, 47.4) boy  1.3 m yola 1.4 m: sapma    fark +36 cm nokta 1027
+  duvar ( 61.4, 51.9) boy  3.8 m yola 1.4 m: sapma    fark +44 cm nokta 2897
+  duvar ( 75.7,  9.2) boy  1.5 m yola 6.8 m: sapma    fark -16 cm nokta 145
+  duvar ( 59.9, 47.2) boy  3.0 m yola 1.4 m: uygun    fark  +8 cm nokta 4026
+  duvar ( 52.0, 47.2) boy 12.0 m yola 2.0 m: uygun    fark  +8 cm nokta 12367
+  duvar ( 45.5, 34.6) boy  8.7 m yola 2.7 m: uygun    fark  +0 cm nokta 1285
+  duvar ( 47.7, 53.8) boy  3.3 m yola 4.7 m: sapma    fark +42 cm nokta 2515
+  duvar ( 48.1, 54.2) boy  3.4 m yola 4.4 m: uygun    fark  -2 cm nokta 2911
+  duvar ( 50.7, 52.6) boy  2.8 m yola 3.0 m: sapma    fark +44 cm nokta 205
+  duvar ( 53.8, 52.6) boy  2.8 m yola 3.0 m: sapma    fark +40 cm nokta 135
+  duvar ( 52.3, 50.2) boy  1.7 m yola 0.7 m: uygun    fark -10 cm nokta 2290
+  duvar ( 41.0, 62.5) boy 17.3 m yola 3.2 m: uygun    fark  -4 cm nokta 10837
+  duvar ( 49.6, 63.7) boy  1.9 m yola 5.2 m: sapma    fark -48 cm nokta 281
+  duvar ( 61.5, 66.2) boy 23.7 m yola 7.9 m: sapma    fark -16 cm nokta 2086
+  duvar ( 73.3, 71.2) boy  9.6 m yola 2.7 m: sapma    fark -68 cm nokta 928
+  duvar ( 80.0, 76.0) boy 13.4 m yola 0.7 m: sapma    fark -18 cm nokta 2775
+  duvar ( 72.8,  9.7) boy  6.0 m yola 7.3 m: belirsiz
+  duvar ( 70.0, 17.9) boy  2.2 m yola 4.6 m: sapma    fark +22 cm nokta 111
+  duvar ( 67.6, 18.9) boy  4.2 m yola 5.0 m: sapma    fark -64 cm nokta 922
+  duvar ( 64.7, 18.9) boy  1.1 m yola 6.3 m: sapma    fark -50 cm nokta 154
+  duvar ( 60.9, 18.9) boy  6.0 m yola 7.8 m: uygun    fark  -4 cm nokta 106
+  duvar ( 49.7, 26.6) boy 22.5 m yola 6.7 m: uygun    fark -10 cm nokta 1791
+  duvar ( 40.9, 36.5) boy  3.3 m yola 3.2 m: uygun    fark -10 cm nokta 977
+  duvar ( 36.5, 42.6) boy 11.8 m yola 2.2 m: uygun    fark  -2 cm nokta 2542
+  duvar ( 32.3, 54.6) boy 15.7 m yola 2.7 m: uygun    fark -10 cm nokta 5880
+  duvar ( 86.7, 44.7) boy  1.2 m yola 4.6 m: uygun    fark  +6 cm nokta 443
+  duvar ( 86.7, 41.7) boy  2.0 m yola 6.3 m: uygun    fark  +6 cm nokta 144
+  duvar ( 86.7, 38.7) boy  1.3 m yola 6.5 m: uygun    fark  +4 cm nokta 103
+  duvar ( 86.7, 36.1) boy  1.3 m yola 6.4 m: uygun    fark  +4 cm nokta 690
+  duvar ( 86.7, 33.0) boy  2.0 m yola 6.4 m: uygun    fark  +0 cm nokta 860
+  duvar ( 86.7, 30.0) boy  1.3 m yola 6.2 m: uygun    fark  +4 cm nokta 519
+  duvar ( 86.7, 27.4) boy  1.3 m yola 6.4 m: sapma    fark +18 cm nokta 290
+  duvar ( 86.7, 24.3) boy  2.0 m yola 6.7 m: uygun    fark  +0 cm nokta 264
+  duvar ( 86.7, 21.3) boy  1.3 m yola 6.6 m: uygun    fark -12 cm nokta 85
+  duvar ( 86.7, 18.3) boy  2.0 m yola 6.7 m: uygun    fark  +4 cm nokta 321
+  duvar ( 86.7, 15.3) boy  1.3 m yola 7.5 m: uygun    fark  -6 cm nokta 713
+  duvar ( 72.8, 18.7) boy  5.5 m yola 2.4 m: sapma    fark -32 cm nokta 467
+  duvar ( 72.2, 15.6) boy  4.3 m yola 2.8 m: uygun    fark  +8 cm nokta 61
+  duvar ( 74.5, 66.4) boy  2.4 m yola 1.9 m: sapma    fark +42 cm nokta 1640
+  duvar ( 40.9, 47.4) boy  3.1 m yola 2.7 m: sapma    fark +20 cm nokta 719
+  duvar ( 40.6, 52.0) boy  3.1 m yola 4.5 m: uygun    fark -10 cm nokta 812
+  duvar ( 40.6, 47.9) boy  4.8 m yola 2.8 m: uygun    fark +12 cm nokta 1322
+  duvar ( 43.5, 55.5) boy  5.8 m yola 3.6 m: uygun    fark  +2 cm nokta 3016
+  duvar ( 43.5, 45.8) boy  5.1 m yola 1.0 m: sapma    fark +42 cm nokta 6007
+  duvar ( 46.4, 54.8) boy  1.3 m yola 3.9 m: uygun    fark -12 cm nokta 930
+  duvar ( 36.3, 50.5) boy  8.5 m yola 3.5 m: uygun    fark  -6 cm nokta 1725
+  duvar ( 67.6, 15.6) boy  4.2 m yola 7.1 m: belirsiz
+  duvar ( 49.7, 51.5) boy  2.1 m yola 2.2 m: sapma    fark +32 cm nokta 569
+  duvar ( 58.4, 51.5) boy  2.1 m yola 1.3 m: uygun    fark  -4 cm nokta 636
+  duvar ( 64.7, 18.9) boy  1.1 m yola 6.3 m: sapma    fark -50 cm nokta 154
+  duvar ( 75.7, 16.5) boy  2.1 m yola 0.5 m: uygun    fark  +2 cm nokta 1846
+  duvar ( 89.9, 55.7) boy  5.9 m yola 5.4 m: sapma    fark -62 cm nokta 458
+  duvar ( 89.9, 55.7) boy  5.9 m yola 5.4 m: sapma    fark +62 cm nokta 458
+  duvar ( 40.6, 54.9) boy  1.2 m yola 3.5 m: uygun    fark  +2 cm nokta 1112
+  duvar ( 86.7, 68.8) boy 14.5 m yola 0.7 m: uygun    fark -14 cm nokta 6406
+  duvar ( 86.7, 59.1) boy  2.0 m yola 4.4 m: uygun    fark  +0 cm nokta 844
+  duvar ( 86.7, 56.1) boy  1.2 m yola 4.5 m: uygun    fark  +6 cm nokta 873
+  duvar ( 92.9, 47.7) boy 13.9 m yola 6.4 m: sapma    fark +16 cm nokta 2588
+  duvar ( 61.7, 49.0) boy  1.9 m yola 0.2 m: uygun    fark  +2 cm nokta 172
+  duvar ( 61.8, 49.0) boy  1.9 m yola 0.1 m: uygun    fark +12 cm nokta 172
+  duvar ( 67.6, 15.6) boy  4.2 m yola 7.1 m: belirsiz
+  duvar ( 40.9, 47.4) boy  3.1 m yola 2.7 m: sapma    fark -20 cm nokta 719
+  duvar ( 43.5, 45.8) boy  5.1 m yola 1.0 m: sapma    fark -42 cm nokta 6007
+kolon: 27 öğe -> uygun 14, sapma 6, görülmedi/emin değil 7
+duvar: 65 öğe -> uygun 35, sapma 27, görülmedi/emin değil 3
+
+KASITLI HATA TESTİ (plan kopyasında öğeler kaydırılır; payda, görülebilen öğelerdir)
+  kolon 10 cm kaydırıldı: yakalanan %46, 'uygun' denen %51, emin değil %2  (160 deneme)
+  duvar 10 cm kaydırıldı: yakalanan %51, 'uygun' denen %49, emin değil %0  (124 deneme)
+  kolon 20 cm kaydırıldı: yakalanan %78, 'uygun' denen %22, emin değil %0  (160 deneme)
+  duvar 20 cm kaydırıldı: yakalanan %76, 'uygun' denen %24, emin değil %0  (124 deneme)
+  kolon 50 cm kaydırıldı: yakalanan %97, 'uygun' denen %0, emin değil %3  (160 deneme)
+  duvar 50 cm kaydırıldı: yakalanan %85, 'uygun' denen %11, emin değil %3  (124 deneme)
+  uydurma 40 kolon: yanlışlıkla 'uygun' denen 0, sapma 10, görülmedi/emin değil 30
+
+toplam 31968s

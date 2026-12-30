@@ -21,13 +21,14 @@ def isle(kok, veri, ilk="kareler"):
     return r.returncode == 0 and float(h.read_text()) <= SINIR
 
 
-bas = ozet()
-if not all([isle(*k) for k in KAYIT]):
-    sys.exit("BİLİNEN KAYITLARDAN BİRİ GEÇEMEDİ: üçüncü kayıt AÇILMADI")
-if ozet() != bas:
-    sys.exit("kod doğrulama sırasında değişti: üçüncü kayıt AÇILMADI")
-if Path(SINAV[0]).exists():
-    sys.exit("üçüncü kayıt daha önce işlenmiş")
-Path("docs/pilot1-dondurma.txt").write_text(f"SHA-256 {bas}\ndosyalar: {', '.join(DOSYA)}\n", encoding="utf-8")
-print("AYARLAR DONDU", bas[:16], flush=True)
-print("TARAFSIZ SINAV:", "yol geçti" if isle(*SINAV) else "YOL GEÇEMEDİ")
+if __name__ == "__main__":
+    bas = ozet()
+    if not all([isle(*k) for k in KAYIT]):
+        sys.exit("BİLİNEN KAYITLARDAN BİRİ GEÇEMEDİ: üçüncü kayıt AÇILMADI")
+    if ozet() != bas:
+        sys.exit("kod doğrulama sırasında değişti: üçüncü kayıt AÇILMADI")
+    if Path(SINAV[0]).exists():
+        sys.exit("üçüncü kayıt daha önce işlenmiş")
+    Path("docs/pilot1-dondurma.txt").write_text(f"SHA-256 {bas}\ndosyalar: {', '.join(DOSYA)}\n", encoding="utf-8")
+    print("AYARLAR DONDU", bas[:16], flush=True)
+    print("TARAFSIZ SINAV:", "yol geçti" if isle(*SINAV) else "YOL GEÇEMEDİ")
