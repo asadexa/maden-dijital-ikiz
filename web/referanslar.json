@@ -1,0 +1,229 @@
+{
+ "projeler": [
+  {
+   "no": "ornek",
+   "ad": "Örnek Maden",
+   "adres": "/maden",
+   "resim": "/resim/acik-ocak-saha.jpg",
+   "aciklama": "Açık ocak ölçüleri tek bir örnek çizimden gelir. Çevre, dokular ve makineler görünüm içindir; ölçüleri etkilemez.",
+   "dosyalar": [
+    {
+     "ad": "playpit2023.dxf",
+     "rol": "Açık ocak tasarım çizimi",
+     "alinan": "Basamak, şev, yol, kot ve kazı hacmi",
+     "kaynak": "Kirra-2D deposu",
+     "url": "https://github.com/brentbuffham/Kirra-2D",
+     "kosul": "MIT, © 2023 Brent Buffham",
+     "boyut": 53607,
+     "sha256": "5ecd35516dc124e23ea083e75cabedc28c9aca2b7fa6d818e27576dc129e4076",
+     "indir": "/ornek/ocak.dxf",
+     "gorsel": "/kaynak/ocak-cizimi.png",
+     "uyari": "Gerçek bir maden projesi olduğu doğrulanmadı"
+    },
+    {
+     "ad": "PlaypitSurf.obj",
+     "rol": "Güncel saha taraması",
+     "alinan": "Tarama farkı ve kalan kazı",
+     "kaynak": "Kirra-2D deposu",
+     "url": "https://github.com/brentbuffham/Kirra-2D",
+     "kosul": "MIT, © 2023 Brent Buffham",
+     "boyut": 5673758,
+     "sha256": "3862e3b31238cd49bae9a6f3d96e7f9b25a90091cbb24e256bc5956ea574b92b",
+     "gorsel": "/kaynak/ocak-taramasi.jpg",
+     "uyari": "Çizimle aynı sahaya ait olduğu doğrulanmadı"
+    },
+    {
+     "ad": "ornek_yeralti.dxf",
+     "rol": "Yeraltı planı",
+     "alinan": "Rampa, katlar, odalar, hava ve kaçış kuyusu",
+     "kaynak": "Bu proje için üretildi (yeralti/plan.py)",
+     "boyut": 73999,
+     "sha256": "d6ef03f22e82f20ac8dec385826771c7cc376873bf20a4d46104b8b9c47221dd",
+     "indir": "/ornek/yeralti.dxf",
+     "gorsel": "/kaynak/yeralti-plani.png",
+     "uyari": "Gerçek bir madene ait değil"
+    },
+    {
+     "ad": "Uydu görüntüsü, ocağın çevresi",
+     "rol": "Görünüm",
+     "alinan": "Ocak dışındaki arazi ve bitkilerin yeri",
+     "kaynak": "Esri World Imagery (Esri, Maxar, Earthstar Geographics ve GIS kullanıcı topluluğu)",
+     "url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+     "kosul": "Açık lisanslı değil; yayımlamadan önce Esri koşulları incelenmeli",
+     "gorsel": "/kaynak/uydu-cevre.jpg"
+    },
+    {
+     "ad": "Uydu görüntüsü, gerçek ocak",
+     "rol": "Görünüm",
+     "alinan": "Yalnız kaya ve toprak renkleri; biçimi kopyalanmadı",
+     "kaynak": "Esri World Imagery (Esri, Maxar, Earthstar Geographics ve GIS kullanıcı topluluğu)",
+     "url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+     "kosul": "Açık lisanslı değil; yayımlamadan önce Esri koşulları incelenmeli",
+     "gorsel": "/kaynak/uydu-ocak.jpg"
+    },
+    {
+     "ad": "Yüzey dokuları ve gökyüzü",
+     "rol": "Görünüm",
+     "alinan": "Kaya, zemin, metal ve beton yüzeyleri, gökyüzü ışığı",
+     "kaynak": "Poly Haven",
+     "url": "https://polyhaven.com",
+     "kosul": "CC0, serbest kullanım",
+     "gorsel": "/kaynak/dokular.jpg"
+    },
+    {
+     "ad": "Patlatılmış basamak yüzü",
+     "rol": "Görünüm",
+     "alinan": "Şevlerdeki kırık bloklar ve delgi izleri",
+     "kaynak": "Bu proje için üretildi (Blender)",
+     "gorsel": "/kaynak/basamak-yuzu.jpg"
+    },
+    {
+     "ad": "Makine, tesis ve bitki modelleri",
+     "rol": "Görünüm",
+     "alinan": "Kamyon, ekskavatör, kırıcı, çalılar",
+     "kaynak": "Bu proje için üretildi (Codex 6.3 ile Blender)",
+     "gorsel": "/kaynak/modeller.jpg",
+     "uyari": "Belirli bir markanın kopyası değil"
+    }
+   ]
+  },
+  {
+   "no": "mormont",
+   "ad": "Mormont drone pilotu",
+   "belge": "https://github.com/asadexa/maden-dijital-ikiz/blob/main/docs/mormont/README.md",
+   "resim": "/resim/mormont/ikiz_ekran.jpg",
+   "aciklama": "Mormont kireçtaşı ocağı, Eclépens, İsviçre. Gerçek bir ocağın 2019 drone modeli, resmî kazı planıyla karşılaştırıldı. Bu uygulamada açılmaz; ayrı betiklerle üretilir.",
+   "dosyalar": [
+    {
+     "ad": "example_quarry_2.0.zip",
+     "rol": "Drone fotoğrafları",
+     "alinan": "21 Şubat 2019 tarihli 347 fotoğraftan 3B model",
+     "kaynak": "Pix4D örnek veri kümesi",
+     "url": "https://support.pix4d.com/hc/en-us/articles/360000235126",
+     "kosul": "Courtesy of Pix4D; yeniden dağıtma koşulu doğrulanmadı, depoda yok"
+    },
+    {
+     "ad": "yer_noktalari.csv",
+     "rol": "Yer kontrol noktaları",
+     "alinan": "Sahada ölçülmüş 9 noktayla doğruluk sınavı",
+     "kaynak": "Aynı Pix4D veri kümesi",
+     "url": "https://support.pix4d.com/hc/en-us/articles/360000235126",
+     "kosul": "Aynı koşul, depoda yok"
+    },
+    {
+     "ad": "pac308_plan.pdf",
+     "rol": "Kazı izni planı",
+     "alinan": "Kazı sınırı, 10 m şerit ve 455 m taban kotu",
+     "kaynak": "Vaud Kantonu, PAC 308 (16.06.2000)",
+     "url": "https://www.rdppf.vd.ch/ws/utilities/GetDocuments.ashx?rep=AMENAGEMENT&nom=5482_65055_P01.pdf",
+     "kosul": "Herkese açık kayıt; yeniden yayımlama koşulu doğrulanmadı, depoda yok"
+    },
+    {
+     "ad": "pac308_yonetmelik.pdf",
+     "rol": "Plan yönetmeliği",
+     "alinan": "Planın kuralları",
+     "kaynak": "Vaud Kantonu, PAC 308",
+     "url": "https://www.rdppf.vd.ch/ws/utilities/GetDocuments.ashx?rep=AMENAGEMENT&nom=5482_65055_R02.pdf",
+     "kosul": "Aynı koşul, depoda yok"
+    },
+    {
+     "ad": "swissALTI3D 2019 ve 2021",
+     "rol": "Resmî arazi yüzeyi",
+     "alinan": "Karşılaştırma, bitki ayıklama ve kazı değişimi",
+     "kaynak": "swisstopo",
+     "url": "https://www.swisstopo.admin.ch/en/terms-and-conditions",
+     "kosul": "© swisstopo; kaynak gösterilerek serbest"
+    },
+    {
+     "ad": "SWISSIMAGE 10 cm, 2020 ve 2023",
+     "rol": "Hava fotoğrafı",
+     "alinan": "Harita altlığı",
+     "kaynak": "swisstopo",
+     "url": "https://www.swisstopo.admin.ch/en/terms-and-conditions",
+     "kosul": "© swisstopo; kaynak gösterilerek serbest"
+    }
+   ]
+  },
+  {
+   "no": "otopark",
+   "ad": "Pilot 1: yeraltı otoparkı",
+   "belge": "https://github.com/asadexa/maden-dijital-ikiz/blob/main/docs/pilot1-sonuc.md",
+   "resim": "/resim/pilot1-harita.png",
+   "aciklama": "360° video ile kat planının karşılaştırılması. Maden değildir; yöntemi sınamak için kullanıldı. Bu uygulamada açılmaz.",
+   "dosyalar": [
+    {
+     "ad": "floor_UG1 kayıtları (rosbag.db3)",
+     "rol": "360° video ve hareket algılayıcısı",
+     "alinan": "2025-12-03_run_1, 2025-06-18_run_1 ve 2025-12-02_run_2 kayıtlarından kamera yolu ve 3B model",
+     "kaynak": "Hilti-Trimble-Oxford 2026",
+     "url": "https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026",
+     "kosul": "CC BY-NC-SA 3.0, ticari kullanım yok; depoda yok"
+    },
+    {
+     "ad": "floor_UG1.dxf",
+     "rol": "Kat planı",
+     "alinan": "Duvar ve kolon konumları",
+     "kaynak": "Hilti-Trimble-Oxford 2026",
+     "url": "https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026",
+     "kosul": "CC BY-NC-SA 3.0, ticari kullanım yok; depoda yok"
+    },
+    {
+     "ad": "Referans yörünge (gt.txt)",
+     "rol": "Doğruluk ölçümü",
+     "alinan": "Kontrol noktaları ve kamera yolu hatası",
+     "kaynak": "Hilti-Trimble-Oxford 2026",
+     "url": "https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026",
+     "kosul": "CC BY-NC-SA 3.0, ticari kullanım yok; depoda yok"
+    }
+   ]
+  },
+  {
+   "no": "tunel",
+   "ad": "Tünel pilotu",
+   "belge": "https://github.com/asadexa/maden-dijital-ikiz/blob/main/docs/tunel-pilotu.md",
+   "resim": "/resim/tunel-harita.png",
+   "aciklama": "Walim (Polonya) yeraltı galerilerinde karanlık ortam denemesi. Bu uygulamada açılmaz.",
+   "dosyalar": [
+    {
+     "ad": "Underground 2 kaydı (renkli ve kızılötesi)",
+     "rol": "Robot kamerası görüntüsü",
+     "alinan": "209 saniyelik kayıttan kamera yolu ve 3B model",
+     "kaynak": "MIN3D",
+     "url": "https://github.com/3DOM-FBK/MIN3D",
+     "kosul": "CC BY-NC-SA 4.0, ticari kullanım yok; depoda yok"
+    },
+    {
+     "ad": "underground_gt.las",
+     "rol": "Lazer tarama",
+     "alinan": "Galeri planı bu taramadan üretildi; doğruluk da bununla ölçüldü (taramanın %6'sı indirilemedi)",
+     "kaynak": "MIN3D",
+     "url": "https://github.com/3DOM-FBK/MIN3D",
+     "kosul": "CC BY-NC-SA 4.0, ticari kullanım yok; depoda yok"
+    }
+   ]
+  }
+ ],
+ "taninan": [
+  {
+   "ad": "testpit.dxf",
+   "rol": "Açık ocak tasarım çizimi",
+   "alinan": "Aynı ocağın renksiz ve katman adları anlamsız çizimi",
+   "kaynak": "Kirra-2D deposu",
+   "url": "https://github.com/brentbuffham/Kirra-2D",
+   "kosul": "MIT, © 2023 Brent Buffham",
+   "boyut": 52565,
+   "sha256": "c338365246f54e7b8393e9993ead31013ab4d39ad5cb852eb723d539a0e61246",
+   "indir": null,
+   "gorsel": "/kaynak/ocak-cizimi.png",
+   "uyari": "Gerçek bir maden projesi olduğu doğrulanmadı"
+  }
+ ],
+ "yeralti_doku": {
+  "ad": "Kaya dokuları (quarry_wall_02, rocks_ground_08)",
+  "rol": "Görünüm",
+  "alinan": "Galeri duvarı ve tabanı; ölçüleri etkilemez",
+  "kaynak": "Poly Haven",
+  "url": "https://polyhaven.com",
+  "kosul": "CC0, serbest kullanım"
+ }
+}

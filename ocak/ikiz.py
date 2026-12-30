@@ -105,6 +105,15 @@ def sayfa(v, saha=("", "const Saha=null;"), yer=""):
     return s
 
 
+def referanslar():
+    """Projelerin kaynak dosyaları; uygulamanın her yeri bu tek kayıttan okur."""
+    return json.loads((BURASI.parent / "web/referanslar.json").read_text("utf-8"))
+
+
+def ornek_kaynaklari():
+    return next(p["dosyalar"] for p in referanslar()["projeler"] if p["no"] == "ornek")
+
+
 def yenile(yol):
     """Sayfadaki veri ve modelleri koruyup yalnız arayüzü yeniden yazar; Blender veya data/ gerekmez."""
     s = Path(yol).read_text("utf-8")
@@ -113,7 +122,10 @@ def yenile(yol):
     b = s.index("</script>", a)
     ek = s[b + len("</script>"):s.index('<script>\n"use strict";\nconst V=', b)].strip("\n")
     saha = (ek, (BURASI / "saha.js").read_text("utf-8")) if 'id="sahaVeri"' in ek else (ek, "const Saha=null;")
-    Path(yol).write_text(sayfa(json.loads(s[a:b]), saha), "utf-8", newline="\n")
+    v = json.loads(s[a:b])
+    if 'id="sahaVeri"' in ek:
+        v["kaynaklar"] = ornek_kaynaklari()
+    Path(yol).write_text(sayfa(v, saha), "utf-8", newline="\n")
 
 
 def main():
@@ -142,6 +154,8 @@ def main():
     yer = ""
     if a.yeralti:
         v, yer = yeralti_eki(v, a.yeralti, a.saha)
+    if a.saha:
+        v["kaynaklar"] = ornek_kaynaklari()
     Path(a.cikti).write_text(sayfa(v, saha_eki(), yer) if a.saha else sayfa(v, yer=yer), "utf-8")
     for g in sorted(o.ogeler, key=lambda g: (-g.ust, g.tur)):
         if g.alan >= cizim.KIRINTI:

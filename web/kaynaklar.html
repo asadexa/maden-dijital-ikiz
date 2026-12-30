@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kaynaklar ve varsayımlar</title>
+<title>Kaynak dosyalar</title>
 <link rel="icon" href="data:,">
 <style>
 @font-face{font-family:Archivo;src:url(/yazi/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
@@ -14,28 +14,22 @@ a{color:var(--vurgu)}:focus-visible{outline:2px solid #d9480f;outline-offset:2px
 #cubuk{height:44px;background:var(--koyu);color:#e9eeee;display:flex;align-items:center;gap:18px;padding:0 20px;white-space:nowrap}#cubuk b{font-size:15px;font-weight:700}#cubuk a{color:#c8d2d3;text-decoration:none;font-weight:600}#cubuk a:hover,#cubuk a[aria-current]{color:#fff}#cubuk a[aria-current]{box-shadow:0 2px #7fc2b8}
 h1{font-size:20px;line-height:1.2;margin:0}h2{font-size:16px;margin:0 0 8px}p{margin:0 0 10px;max-width:72ch}.not{color:var(--soluk);font-size:13px}
 main{max-width:1080px;margin:0 auto;padding:26px 20px 60px}section{margin-top:30px}h3{font-size:14px;margin:10px 0 4px}ul{margin:0;padding-left:20px;max-width:90ch}li{margin-bottom:6px}
-#gercek .iki,.kaynak{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}.kaynak{margin-top:14px;grid-template-columns:repeat(3,1fr)}figure{margin:0}figure img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border:1px solid var(--cizgi)}figure p{margin:0 0 4px}
-@media(max-width:820px){#gercek .iki,.kaynak{grid-template-columns:1fr}}
+#gercek .iki{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+#icindekiler{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 0}
+.proje{border-top:2px solid var(--murekkep);padding-top:14px;margin-top:34px;scroll-margin-top:12px}.proje .bas{display:grid;grid-template-columns:144px 1fr;gap:18px;margin-bottom:10px}.proje .bas img,.proje .bas svg{display:block;width:144px;height:90px;object-fit:cover;background:#e4e8e8}.proje .bas path{fill:none;stroke:#24403d;stroke-width:.8}.proje h2{font-size:18px;margin:0 0 4px}.proje .git{font-weight:600;margin-right:16px}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:600;color:var(--soluk);font-size:13px;padding:6px 14px 6px 0;border-bottom:1px solid #aab4b7}td{padding:9px 14px 9px 0;border-bottom:1px solid var(--cizgi);vertical-align:top}td b{overflow-wrap:anywhere}td .not,td .uy{display:block}.uy{color:var(--uyari)}td img{display:block;width:96px;height:60px;object-fit:cover;margin-bottom:5px;border:1px solid var(--cizgi)}th:nth-child(1){width:27%}th:nth-child(2){width:28%}th:nth-child(4){width:15%}code{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+@media(max-width:820px){#gercek .iki{grid-template-columns:1fr}.proje .bas{grid-template-columns:1fr}thead{display:none}tr{display:block;border-bottom:1px solid #aab4b7;padding:8px 0}td{display:block;border:0;padding:3px 0}}
 </style>
 </head>
 <body>
-<header id="cubuk"><b>Maden Dijital İkiz</b><a href="/">Projeler</a><a href="/kaynaklar" aria-current="page">Kaynaklar ve varsayımlar</a></header>
-<main><h1>Kaynaklar ve varsayımlar</h1>
+<header id="cubuk"><b>Maden Dijital İkiz</b><a href="/">Projeler</a><a href="/kaynaklar" aria-current="page">Kaynak dosyalar</a></header>
+<main><h1>Hangi proje hangi dosyalardan oluştu?</h1>
+<p class="not">Yüklediğiniz projeler kendiliğinden buraya eklenir. Parmak izi (SHA-256), elinizdeki dosyanın aynı dosya olup olmadığını gösterir.</p>
+<nav id="icindekiler" aria-label="Projeler"></nav>
+<div id="projeler" aria-live="polite"><p>Yükleniyor…</p></div>
 <section id="gercek"><div><h2>Neresi gerçek, neresi temsilî?</h2><div class="iki">
  <div><h3>Çizimden hesaplanan</h3><ul><li>Ocağın biçimi, kazı hacmi, şev açısı, basamak genişliği, yol eğimi</li><li>Galeri uzunluğu, kesiti, eğimi, kazı hacmi</li><li>En yakın çıkış, tek kaçış yolu olan yerler</li><li>Havanın galerilere dağılımı (fan debisi 90 m³/s varsayılarak)</li></ul></div>
  <div><h3>Temsilî olan</h3><ul><li>Yeraltı planı: açık bir örnek bulunamadığı için biz çizdik. Ocak çizimi ise açık kaynak bir örnek dosya</li><li>Kaya dokusu ve kırıkları, makineler, lambalar, borular, levhalar</li><li>Ocağın çevresi uydu görüntüsünden, renkleri aynı görüntüden ölçüldü</li></ul></div>
-</div></div></section>
-<section id="kaynaklar"><div><h2>Kaynak dosyalar</h2>
-<p>Sahneyi hangi çizimden, görüntüden ve dokudan çıkardık? Aşağıdakiler kullandığımız dosyaların kendisidir.</p>
-<div class="kaynak">
-<figure><a href="/kaynak/ocak-cizimi.png"><img src="/kaynak/ocak-cizimi.png" alt="Örnek açık ocak çizimi (playpit2023.dxf)" loading="lazy" width="1200" height="750"></a><figcaption><h3>Örnek açık ocak çizimi (playpit2023.dxf)</h3><p>Ocağın bütün ölçüleri buradan geldi: basamaklar, şevler, yollar, kotlar ve kazı hacmi.</p><p class="not">Kaynak: <a href="https://github.com/brentbuffham/Kirra-2D">Kirra-2D</a> deposu, Brent Buffham, MIT lisansı</p></figcaption></figure>
-<figure><a href="/kaynak/ocak-taramasi.jpg"><img src="/kaynak/ocak-taramasi.jpg" alt="Saha taraması (PlaypitSurf.obj)" loading="lazy" width="1200" height="750"></a><figcaption><h3>Saha taraması (PlaypitSurf.obj)</h3><p>“Tarama” ve “Fark” görünümlerinde tasarımla karşılaştırılan yüzey. Çizimle aynı sahaya ait olduğu doğrulanmadı.</p><p class="not">Kaynak: Aynı depo, MIT lisansı</p></figcaption></figure>
-<figure><a href="/kaynak/uydu-ocak.jpg"><img src="/kaynak/uydu-ocak.jpg" alt="Gerçek bir açık ocağın uydu görüntüsü" loading="lazy" width="1200" height="750"></a><figcaption><h3>Gerçek bir açık ocağın uydu görüntüsü</h3><p>Çizimin koordinatları Batı Avustralya’daki bu ocağa düşüyor. Kaya ve toprak renkleri işaretli noktalardan ölçüldü; biçimi kopyalanmadı.</p><p class="not">Kaynak: Esri World Imagery (Esri, Maxar, Earthstar Geographics ve GIS kullanıcı topluluğu). Açık lisanslı değildir</p></figcaption></figure>
-<figure><a href="/kaynak/uydu-cevre.jpg"><img src="/kaynak/uydu-cevre.jpg" alt="Ocağın çevresindeki çalılık" loading="lazy" width="1200" height="750"></a><figcaption><h3>Ocağın çevresindeki çalılık</h3><p>Ocağın dışındaki arazi bu görüntüyle kaplandı; çalı ve ağaçlar görüntüdeki koyu yeşil yerlere dikildi.</p><p class="not">Kaynak: Esri World Imagery, aynı koşullar</p></figcaption></figure>
-<figure><a href="/kaynak/yeralti-plani.png"><img src="/kaynak/yeralti-plani.png" alt="Yeraltı planı (ornek_yeralti.dxf)" loading="lazy" width="1200" height="750"></a><figcaption><h3>Yeraltı planı (ornek_yeralti.dxf)</h3><p>Rampa, üç kat, üretim odaları, hava ve kaçış kuyusu. Açık bir örnek bulunamadığı için planı biz çizdik; gerçek bir madene ait değil.</p><p class="not">Kaynak: Bu proje için üretildi</p></figcaption></figure>
-<figure><a href="/kaynak/dokular.jpg"><img src="/kaynak/dokular.jpg" alt="Yüzey dokuları ve gökyüzü" loading="lazy" width="1200" height="750"></a><figcaption><h3>Yüzey dokuları ve gökyüzü</h3><p>Zemin, kaya ayrıntısı, pas, kir ve çizik dokuları fotoğraftan geliyor.</p><p class="not">Kaynak: <a href="https://polyhaven.com">Poly Haven</a>, CC0 (serbest kullanım)</p></figcaption></figure>
-<figure><a href="/kaynak/basamak-yuzu.jpg"><img src="/kaynak/basamak-yuzu.jpg" alt="Patlatılmış basamak yüzü" loading="lazy" width="1200" height="750"></a><figcaption><h3>Patlatılmış basamak yüzü</h3><p>Şevlerdeki kırık bloklar, tabaka çizgileri ve delgi izleri Blender’da geometri olarak kurulup dokuya çevrildi.</p><p class="not">Kaynak: Bu proje için Blender’da üretildi</p></figcaption></figure>
-<figure><a href="/kaynak/modeller.jpg"><img src="/kaynak/modeller.jpg" alt="Makine, tesis ve bitki modelleri" loading="lazy" width="1200" height="750"></a><figcaption><h3>Makine, tesis ve bitki modelleri</h3><p>Belirli bir markanın kopyası değil; sınıfına uygun genel makineler.</p><p class="not">Kaynak: Bu proje için Codex 6.3 ile Blender’da modellendi</p></figcaption></figure>
 </div></div></section>
 <section><h2>Hesap yöntemleri ve ölçütler</h2><ul>
 <li><b>Yol genişliği ve eğimi:</b> çift şeritli yolda en geniş kamyonun 3,5 katı ve en çok %10 sürekli eğim başlangıç değeridir. Tannant ve Regensburg, <a href="https://res.cloudinary.com/dun3slcfg/image/upload/v1692768901/cloud-files/Haul_Road_Design_Guidelines.pdf">Guidelines for Mine Haul Road Design</a> (2001); ABD Madencilik Bürosu, <a href="https://stacks.cdc.gov/view/cdc/8915/cdc_8915_DS1.pdf">Design of Surface Mine Haulage Roads</a>.</li>
@@ -43,5 +37,18 @@ main{max-width:1080px;margin:0 auto;padding:26px 20px 60px}section{margin-top:30
 <li><b>Genel şev açısı:</b> kesit üstünde taban ucundan ocak ağzına çizilen doğrunun açısıdır. Kesit şeve dik değilse gerçek açıdan küçük çıkar.</li>
 <li><b>Diğer sınırlar</b> (şev açısı, basamak ölçüleri, hava hızı, yoğunluk, kamyon yükü) örnek değerdir; projenin onaylı değerleri girilmelidir.</li></ul></section>
 </main>
+<script>
+"use strict";
+const oge=(ad,sinif,metin)=>{const e=document.createElement(ad);if(sinif)e.className=sinif;if(metin!==undefined)e.textContent=metin;return e},bag=(m,u,s)=>{const a=oge("a",s,m);a.href=u;if(/^https?:/.test(u)){a.target="_blank";a.rel="noopener"}return a},NS="http://www.w3.org/2000/svg";
+const boyut=n=>n===undefined?"":n<1e6?(n/1e3).toLocaleString("tr-TR",{maximumFractionDigits:0})+" kB":(n/1e6).toLocaleString("tr-TR",{maximumFractionDigits:1})+" MB";
+function satir(d){const r=oge("tr"),h=[0,1,2,3].map(()=>oge("td"));if(d.gorsel){const a=bag("",d.gorsel),i=oge("img");i.src=d.gorsel;i.alt=d.ad+" görüntüsü";i.loading="lazy";a.append(i);h[0].append(a)}h[0].append(oge("b","",d.ad),oge("span","not",d.rol));if(d.indir)h[0].append(bag("İndir",d.indir));
+ h[1].append(d.alinan||"");if(d.bilgi)h[1].append(oge("span","not",d.bilgi));h[2].append(d.kaynak?d.url?bag(d.kaynak,d.url):d.kaynak:"Kullanıcı yükledi");if(d.aciklama)h[2].append(oge("br"),d.aciklama);if(d.kosul)h[2].append(oge("span","not",d.kosul));if(d.uyari)h[2].append(oge("span","uy",d.uyari));
+ h[3].append(boyut(d.boyut));if(d.sha256){const c=oge("code","",d.sha256.slice(0,12));c.title="SHA-256: "+d.sha256;h[3].append(oge("br"),c)}r.append(...h);return r}
+function proje(p){const s=oge("section","proje"),b=oge("div","bas"),y=oge("div");s.id=p.no;if(p.resim){const i=oge("img");i.src=p.resim;i.alt="";b.append(i)}else{const g=document.createElementNS(NS,"svg"),c=document.createElementNS(NS,"path");g.setAttribute("viewBox","0 0 96 60");g.setAttribute("aria-hidden","true");c.setAttribute("d",p.cizim||"");g.append(c);b.append(g)}
+ y.append(oge("h2","",p.ad),oge("p","",p.aciklama||`${new Date(p.tarih*1000).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})} tarihinde yüklendi. Dosyalar bu bilgisayardan çıkmadı; özgün kopyaları saklanmaz.`));if(p.adres)y.append(bag("Projeyi aç",p.adres,"git"));if(p.belge)y.append(bag("Pilot raporu",p.belge,"git"));b.append(y);s.append(b);
+ if(!p.dosyalar.length){s.append(oge("p","not","Bu proje eski sürümle oluşturulduğu için kaynak bilgisi kaydedilmemiş. Çizimi yeniden yükleyince eklenir."));return s}
+ const t=oge("table"),h=oge("thead"),r=oge("tr"),g=oge("tbody");["Dosya","Ne için kullanıldı","Kaynağı ve koşulu","Boyut ve parmak izi"].forEach(m=>{const e=oge("th","",m);e.scope="col";r.append(e)});h.append(r);g.append(...p.dosyalar.map(satir));t.append(h,g);s.append(t);return s}
+fetch("/referanslar").then(r=>{if(!r.ok)throw 0;return r.json()}).then(l=>{document.querySelector("#projeler").replaceChildren(...l.map(proje));document.querySelector("#icindekiler").append(...l.map(p=>bag(p.ad,"#"+p.no)));const h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}).catch(()=>{document.querySelector("#projeler").replaceChildren(oge("p","uy","Kaynak listesi okunamadı. Sunucu penceresi açık mı?"))});
+</script>
 </body>
 </html>

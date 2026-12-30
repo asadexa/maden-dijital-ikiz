@@ -60,6 +60,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:4px 10px;border-bottom:1
 #grafik{display:block;width:100%;height:100%;min-height:150px;touch-action:none}#grafik text{font:11px Archivo,"Segoe UI",sans-serif;fill:var(--soluk)}#grafik .b{font-weight:700;fill:var(--murekkep);font-size:12px}
 .anahtar{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;margin:0}.anahtar i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
 #durumC{grid-area:d;display:flex;align-items:center;gap:18px;padding:0 12px;background:var(--yuz2);border-top:1px solid var(--cizgi);font-size:12px;white-space:nowrap;overflow:hidden}#imlecY b{font-weight:600;margin-right:12px}#olcek{display:flex;align-items:center;gap:6px}#olcek i{height:5px;border:1px solid var(--murekkep);border-top:0}#olcek b{font-weight:600}
+.kaynakT td,.kaynakT th{text-align:left;white-space:normal;vertical-align:top}.kaynakT td{padding-block:7px}.kaynakT td:last-child{white-space:nowrap}.kaynakT a{color:var(--vurgu)}code{font-family:ui-monospace,Consolas,monospace;font-size:12px}
 /* rapor */
 #rapor{width:min(900px,96vw);max-height:94vh;border:0;border-radius:6px;padding:0;color:var(--murekkep)}#rapor::backdrop{background:rgba(15,20,22,.6)}#rapor .cubuk{position:sticky;top:0;z-index:2;background:var(--yuz2);padding:8px 14px;display:flex;gap:8px;justify-content:flex-end}#rapor article{padding:24px 34px;background:#fff}#rapor h1{font-size:22px;margin:0 0 2px}#rapor h2{font-size:15px;margin:22px 0 6px;break-after:avoid}#rapor th{position:static;background:none}#rapor img,#rapor svg{width:100%;height:auto}#rapor .basvur{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}#rapor tr,#rapor figure{break-inside:avoid}
 @media print{@page{margin:14mm}html,body{height:auto;display:block;background:#fff}body>*:not(#rapor){display:none!important}#rapor{position:absolute;inset:0 auto auto 0;margin:0;width:100%;max-width:none;height:auto;max-height:none;overflow:visible}#rapor::backdrop{display:none}#rapor img{max-height:95mm;object-fit:contain}#rapor .cubuk{display:none}#rapor article{padding:0}*{print-color-adjust:exact}}
@@ -102,7 +103,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:4px 10px;border-bottom:1
  <div id="kart" class="kartk" aria-live="polite" data-ocak></div>
  <div id="yerKart" class="kartk" aria-live="polite" data-yer></div>
  <div id="uyari" data-ocak></div><div id="yerUyari" data-yer></div>
- <h2>Kaynak</h2><p class="not" id="kunye" data-ocak></p><p class="not" id="yerKunye" data-yer></p>
+ <h2>Kaynak</h2><p class="not" id="kunye" data-ocak></p><p class="not" id="yerKunye" data-yer></p><div class="secim"><button id="kaynakB"></button></div>
 </aside>
 <section id="masa" aria-label="Çözümleme">
  <div id="tutamac" role="separator" aria-orientation="horizontal" aria-label="Panel yüksekliği" tabindex="0"></div>

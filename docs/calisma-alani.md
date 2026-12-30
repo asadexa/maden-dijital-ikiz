@@ -12,19 +12,21 @@
 | Hacim ve tonaj | Kot dilimine göre kazı, tonaj, kamyon seferi, kalan iş | CSV |
 | Tasarım denetimi | Yol eğimi ve genişliği, şev, basamak, rampa, hava hızı, kaçış yolu | CSV |
 | Tarama farkı | Tolerans içi, fazla kazı, kalan; öğe öğe döküm ve dağılım | CSV |
-| Rapor | Görünüm, kesit, tablolar ve varsayımlar | Yazıcı, PDF |
+| Kaynak dosyalar | Projenin hangi dosyalardan oluştuğu: görevi, kaynağı, kullanım koşulu, boyutu ve SHA-256 parmak izi | CSV |
+| Rapor | Görünüm, kesit, tablolar, kaynak dosyalar ve varsayımlar | Yazıcı, PDF |
 
 Ölçümler ve sınır değerler o tarayıcıda saklanır; başka bilgisayara veya tarayıcıya taşınmaz.
 
 ## Yöntem ve sınırlar
 
-- Yol genişliği (en geniş kamyon × 3,5) ve %10 eğim başlangıç değerlerinin kaynağı uygulamadaki "Kaynaklar ve varsayımlar" sayfasındadır. Bütün sınırlar örnektir.
+- Yol genişliği (en geniş kamyon × 3,5) ve %10 eğim başlangıç değerlerinin kaynağı uygulamadaki "Kaynak dosyalar" sayfasındadır. Bütün sınırlar örnektir.
 - Tarama farkı düşey ölçülür; dik şevde küçük yatay kayma büyük görünür. Hizalama yapılmaz.
 - Genel şev açısı kesit düzlemindeki görünen açıdır; kesit şeve dik çizilmelidir.
 - Şev duraylılığı, cevher ve dekapaj ayrımı, kazı takvimi hesaplanmaz.
 
 ## Geliştirme
 
+- Örnek madenin ve pilotların kaynakları tek yerde durur: `web/referanslar.json`. Yeni kaynak eklenince orası güncellenir, ardından `--yenile` çalıştırılır.
 - Hesaplar `ocak/hesap.js`, arayüz `ocak/muhendis.js` ve `ocak/sablon.html`.
 - Arayüz değişince örnek sayfa Blender veya `data/` gerekmeden yenilenir: `python ocak/ikiz.py --yenile`. Önceden yüklenmiş projeler eski arayüzle kalır; çizimi yeniden yükleyin.
 - Testler: `node ocak/test_hesap.js`, `python web/test_sunucu.py`, `python ocak/test_cizim.py`, `python yeralti/test_galeri.py`.

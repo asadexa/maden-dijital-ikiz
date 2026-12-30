@@ -2,7 +2,7 @@
 
 Yalnız bu bilgisayardan erişilir. Yüklenen çizim bilgisayardan çıkmaz; sonuçlar data/denemeler altında durur.
 """
-import html, json, re, sys, threading, time, uuid, webbrowser
+import hashlib, html, json, re, sys, threading, time, uuid, webbrowser
 from pathlib import Path
 from flask import Flask, jsonify, request, send_file, send_from_directory
 
@@ -45,9 +45,9 @@ def maden():
     return send_file(y) if y.exists() else ("Örnek maden henüz üretilmedi. docs/acik-ocak-pilotu.md içindeki komutları çalıştırın.", 404)
 
 
-@app.get("/resim/<ad>")
+@app.get("/resim/<path:ad>")
 def resim(ad):
-    return send_from_directory(KOK / "docs", ad) if re.fullmatch(r"[\w-]+\.(jpg|png)", ad) else ("", 404)
+    return send_from_directory(KOK / "docs", ad) if re.fullmatch(r"(mormont/)?[\w-]+\.(jpg|png)", ad) else ("", 404)
 
 
 @app.get("/kaynak/<ad>")
@@ -73,7 +73,7 @@ def sonuc(ad):
 
 def proje(y):
     """Sonuç sayfasının liste bilgisi; bilgi dosyası olmayan eski sonuçlarda sayfa başlığı kullanılır."""
-    b = {"ad": "", "tur": "", "dosya": "", "ozet": "", "uyari": [], "cizim": ""}
+    b = {"ad": "", "tur": "", "dosya": "", "ozet": "", "uyari": [], "cizim": "", "kaynaklar": []}
     try:
         b |= json.loads(y.with_suffix(".json").read_text("utf-8"))
     except (OSError, ValueError):
@@ -87,6 +87,15 @@ def proje(y):
 def projeler():
     l = [proje(y) for y in SONUC.glob("*.html") if re.fullmatch(r"[0-9a-f]{12}", y.stem)]
     return jsonify(sorted(l, key=lambda b: -b["tarih"]))
+
+
+@app.get("/referanslar")
+def referanslar():
+    """Hazır projelerin ve yüklenen projelerin kaynak dosyaları."""
+    yuklenen = [{"no": p["no"], "ad": p["ad"], "adres": p["adres"], "cizim": p["cizim"], "tarih": p["tarih"], "dosyalar": p["kaynaklar"]}
+                for p in projeler().json]
+    hazir = ikiz.referanslar()["projeler"]
+    return jsonify(hazir[:1] + yuklenen + hazir[1:])
 
 
 @app.post("/sil/<ad>")
@@ -114,11 +123,28 @@ def kucuk_cizim(cizgiler, en=96, boy=60):
     return "".join(yol)[:60000]
 
 
+def kunye(yol, ad, rol, alinan, bilgi, aciklama=""):
+    """Yüklenen dosyanın kimliği. Bilinen bir referans dosyasıysa kaynağı ve koşulu özetinden tanınır."""
+    with open(yol, "rb") as f:
+        oz = hashlib.file_digest(f, "sha256").hexdigest()
+    r = ikiz.referanslar()
+    bilinen = next((d for d in [d for p in r["projeler"] for d in p["dosyalar"]] + r["taninan"] if d.get("sha256") == oz), {})
+    return {k: bilinen[k] for k in ("kaynak", "url", "kosul", "uyari") if k in bilinen} | {
+        "ad": ad, "rol": rol, "alinan": alinan, "boyut": yol.stat().st_size, "sha256": oz, "bilgi": bilgi,
+        **({"aciklama": aciklama} if aciklama else {})}
+
+
+def kapsam(nokta):
+    """Koordinat ve kot aralığı, okunur biçimde."""
+    a, u = nokta.min(0), nokta.max(0)
+    return f"Y {sayi(a[0])}–{sayi(u[0])} · X {sayi(a[1])}–{sayi(u[1])} · kot {sayi(a[2])}–{sayi(u[2])}"
+
+
 def sayi(n):
     return f"{n:,.0f}".replace(",", ".")
 
 
-def uret(yol, tur, dosya, ad, tarama=None, tarama_ad=""):
+def uret(yol, tur, dosya, ad, tarama=None, tarama_ad="", aciklama=""):
     uyari = []
     if tur == "yeralti":
         v, yer = ikiz.yeralti_eki(None, yol)
@@ -127,6 +153,9 @@ def uret(yol, tur, dosya, ad, tarama=None, tarama_ad=""):
         uyari, y = v["yeralti"]["uyari"], v["yeralti"]
         oz = f"{sayi(y['ozet']['boy'])} m galeri ve kuyu, {len(y['cikis'])} çıkış"
         plan = [np.array(k["c"]) for k in y["kenar"]]
+        kay = [kunye(yol, dosya, "Yeraltı planı", "Galeriler, kesitler, eğimler, hacimler ve hava dağılımı",
+                     f"{len(y['galeri'])} galeri ve kuyu, {len(y['oda'])} oda · {kapsam(np.vstack(plan) + v['kaynak'])}", aciklama),
+               ikiz.referanslar()["yeralti_doku"]]
     else:
         c, atlanan = cizim.oku(yol)
         o = cizim.kur(c)
@@ -138,11 +167,18 @@ def uret(yol, tur, dosya, ad, tarama=None, tarama_ad=""):
             if v["tarama"]["ozet"]["kapsama"] < .02:
                 o.uyari.append("Tarama ocak alanıyla örtüşmüyor; iki dosyanın koordinat sistemi farklı olabilir")
         plan = o.cizgiler
+        kay = [kunye(yol, dosya, "Açık ocak tasarım çizimi", "Basamak, şev, yol, kot ve kazı hacmi",
+                     f"{len(plan)} çizgi · {kapsam(np.vstack(plan) + o.kaynak)}", aciklama)]
+        if tarama:
+            t = v["tarama"]
+            kay.append(kunye(tarama, tarama_ad, "Güncel saha taraması", "Tarama farkı ve kalan kazı",
+                             f"{sayi(len(t['nokta']) // 8)} köşe, {sayi(len(t['ucgen']) // 16)} üçgen · tasarımın %{100 * t['ozet']['kapsama']:.0f} kadarını görüyor", aciklama))
         uyari = o.uyari
         oz = f"{o.ust_kot - o.alt_kot:.0f} m derin ocak, {sayi(v['hacim'][-1])} m³ kazı"
+    v["kaynaklar"] = kay
     no = uuid.uuid4().hex[:12]
     (SONUC / f"{no}.html").write_text(ikiz.sayfa(v, yer=yer), "utf-8")
-    bilgi = {"ad": ad, "tur": tur, "dosya": dosya, "tarama": tarama_ad, "ozet": oz, "uyari": uyari, "cizim": kucuk_cizim(plan)}
+    bilgi = {"ad": ad, "tur": tur, "dosya": dosya, "tarama": tarama_ad, "ozet": oz, "uyari": uyari, "cizim": kucuk_cizim(plan), "kaynaklar": kay}
     (SONUC / f"{no}.json").write_text(json.dumps(bilgi, ensure_ascii=False), "utf-8")
     return {"adres": f"/sonuc/{no}", "ozet": oz, "uyari": uyari}
 
@@ -175,7 +211,7 @@ def dene():
         ad = (request.form.get("ad") or "").strip()[:80] or Path(dosya).stem
         t = time.time()
         with sira:
-            s = uret(yol, tur, dosya, ad, tarama, tarama_ad)
+            s = uret(yol, tur, dosya, ad, tarama, tarama_ad, (request.form.get("aciklama") or "").strip()[:200])
         return jsonify(s | {"sure": round(time.time() - t, 1)})
     except (cizim.CizimHatasi, galeri.CizimHatasi) as h:
         return jsonify(hata=str(h)), 422
