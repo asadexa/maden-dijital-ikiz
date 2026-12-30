@@ -25,13 +25,13 @@ if(Yer){const Y=Yer.Y,st=Yer.st,NG=Y.galeri.length,D3=n=>n>=1e5?hac(n):say(n)+" 
  function renkSec(k){st.renk=k;isaret("#renkler",k);Yer.boya();Yer.oklar(0);lejantY()}function katSec(k){st.kat=k==="null"||k===null?null:+k;isaret("#katlar",st.kat);Yer.boya();Yer.oklar(0)}
  dugmeler("#renkler",RK,renkSec);dugmeler("#katlar",[[null,"Hepsi"],...Y.kat.slice(0,12).map(k=>[k,say(k)])],katSec);
  /* liste: kat kat */
- const grup=[["Rampa ve kuyular",[]],...Y.kat.map(k=>[k+" katı",[]])],bul=z=>{let e=1;Y.kat.forEach((k,i)=>{if(Math.abs(k-z)<Math.abs(Y.kat[e-1]-z))e=i+1});return e};
+ const grup=[["Rampa ve kuyular",[]],...Y.kat.map(k=>[`${k} katı`,[]])],bul=z=>{let e=1;Y.kat.forEach((k,i)=>{if(Math.abs(k-z)<Math.abs(Y.kat[e-1]-z))e=i+1});return e};
  Y.galeri.forEach((G,i)=>{const e=Y.kenar.find(k=>k.g===i);if(e)grup[G.tur==="galeri"?bul(e.c[0][2]):0][1].push([i,G.ad,Yer.TR[Yer.turu(G)][1]])});Y.oda.forEach((o,j)=>Y.kat.length&&grup[bul(o.alt)][1].push([NG+j,o.ad,Yer.TR[o.kazildi?"oda":"plan"][1]]));
  grup.forEach(([ad,l],n)=>{if(!l.length)return;const d=document.createElement("details"),s=document.createElement("summary"),u=document.createElement("ul");s.textContent=ad;u.className="dl";d.open=n===0;d.append(s,u);l.forEach(([i,a,c])=>{const li=document.createElement("li"),b=document.createElement("button"),x=document.createElement("i"),y=document.createElement("span"),z=document.createElement("span");x.style.background=c;y.textContent=a;z.className="deger";b.dataset.i=i;b.append(x,y,z);b.onclick=()=>{if(kip==="ic")gec("yag");yerSec(i,true)};li.append(b);u.append(li)});$("#yerListe").append(d)});
  yerSecim=yerSec;Y.uyari.forEach((u,i)=>{if(!i)$("#yerUyari").innerHTML="<h2>Çizim uyarıları</h2>";const p=document.createElement("p");p.className="not";p.textContent=u;$("#yerUyari").append(p)});
  /* içeride */
  const git=[["Girişe",()=>Yer.basla()]];{
-  Y.kat.slice(0,8).forEach(z=>{const d=Y.kenar.find(k=>/KAT_GIRISI/i.test(k.G.katman)&&Math.abs(k.c[0][2]-z)<1)||Y.kenar.find(k=>k.G.tur==="galeri"&&k.L>12&&Math.abs(k.c[0][2]-z)<1);if(d)git.push([z+" katı",()=>Yer.gitYer(d)])});
+  Y.kat.slice(0,8).forEach(z=>{const d=Y.kenar.find(k=>/KAT_GIRISI/i.test(k.G.katman)&&Math.abs(k.c[0][2]-z)<1)||Y.kenar.find(k=>k.G.tur==="galeri"&&k.L>12&&Math.abs(k.c[0][2]-z)<1);if(d)git.push([`${z} katı`,()=>Yer.gitYer(d)])});
   if(Y.sahne)git.push(["Yükleme yeri",()=>{const s=Y.sahne.yukleyici;yerKoy(s[0]+1.3,s[1]-10.5,s[2],.07)}],["Sığınak",()=>yerKoy(238.7,121,220,Math.PI)],["Delici",()=>{const s=Y.sahne.sabit[0];yerKoy(s[1]+Math.sin(s[4])*10,s[2]-Math.cos(s[4])*10,s[3]+1.4,s[4]-.12)}],["Hava kuyusu",()=>yerKoy(321,109.5,220,-2.42)])}
  function yerKoy(x,y,z,yaw){const e=Yer.yer(x,y,z,.3);if(e){Object.assign(Yer.ben,{x,y,z:e.z,yaw,eg:0,k:e.k,s:e.s})}Yer.rota=null}
  git.forEach(([a,f])=>{const b=document.createElement("button");b.textContent=a;b.onclick=()=>{if(kip!=="ic")gec("ic");f();turGoster();if(Yer.kacisAc)Yer.kacisAc=true};$("#gitler").append(b)});
@@ -41,7 +41,7 @@ if(Yer){const Y=Yer.Y,st=Yer.st,NG=Y.galeri.length,D3=n=>n>=1e5?hac(n):say(n)+" 
  addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(kip!=="ic"||/^(input|textarea)$/i.test(e.target.tagName))return;if(["w","a","s","d","shift","arrowup","arrowdown","arrowleft","arrowright"].includes(k)){Yer.tus[k]=1;if(k!=="shift"){e.preventDefault();yardimKapat()}}if(k==="escape")gec("yag")});
  addEventListener("keyup",e=>{delete Yer.tus[e.key.toLowerCase()]});addEventListener("blur",()=>{for(const k in Yer.tus)delete Yer.tus[k]});
  document.querySelectorAll("#pad button").forEach(b=>{const k=b.dataset.tus;b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);Yer.tus[k]=1;yardimKapat()};b.onpointerup=b.onpointercancel=()=>{delete Yer.tus[k]};b.oncontextmenu=e=>e.preventDefault()});
- let hz=0;yerHud=z=>{if(z-hz<120)return;hz=z;const b=Yer.ben,c=Yer.cikisM();$("#yeri").innerHTML=`<b></b>Kot ${say(b.z,1)}${c===null?"":` · En yakın çıkış ${say(c)} m`}${Y.fan===null?"":` · Hava ${b.k.v<.02?"akışı yok":say(b.k.v,1)+" m/s"}`}`;$("#yeri b").textContent=b.k.G.ad;Yer.harita($("#mini"))};
+ let hz=0;yerHud=z=>{if(z-hz<120)return;hz=z;const b=Yer.ben,c=Yer.cikisM();$("#yeri").innerHTML=`<b></b>Kot ${say(b.z,1)}${c===null?"":` · En yakın çıkış ${say(c)} m`}${Y.fan===null?"":` · ${b.k.v<.02?"Hava akışı yok":`Hava ${say(b.k.v,1)} m/s`}`}`;$("#yeri b").textContent=b.k.G.ad;Yer.harita($("#mini"))};
  /* kesit */
  const kd=new THREE.Plane(new THREE.Vector3(0,0,-1),0),kt=new THREE.Plane(new THREE.Vector3(0,0,1),0),kr2=$("#kesitY");kr2.min=Math.ceil(V.sinir[1]);kr2.max=Math.floor(V.sinir[3]);kr2.value=kesitYer;let yuz=null,cam_=null;
  function kesitCiz(){kd.constant=MY-kesitYer;kt.constant=-kd.constant;/* z<=MY-y kalsın */

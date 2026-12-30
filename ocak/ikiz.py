@@ -96,6 +96,7 @@ def sayfa(v, saha=("", "const Saha=null;"), yer=""):
         "%GEZ%": (BURASI / "gez.js").read_text("utf-8"),
         "%YERALTI_PANO%": (BURASI.parent / "yeralti/pano.js").read_text("utf-8"),
         "%YERALTI%": (BURASI.parent / "yeralti/yeralti.js").read_text("utf-8"),
+        "%DIL%": (BURASI.parent / "web/dil.js").read_text("utf-8"),
         "%HESAP%": (BURASI / "hesap.js").read_text("utf-8"),
         "%MUHENDIS%": (BURASI / "muhendis.js").read_text("utf-8"),
         "%SAHA%": saha[1],

@@ -71,7 +71,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:4px 10px;border-bottom:1
 <body data-alan="ocak">
 <header id="cubuk">
  <a id="geri" href="/" hidden>Projeler</a>
- <h1 id="ad"></h1><span id="dosyaAd"></span>
+ <h1 id="ad" translate="no"></h1><span id="dosyaAd" translate="no"></span>
  <div id="bolum" role="group" aria-label="Bölüm" hidden></div>
  <span class="bos"></span>
  <button id="gorB">Görüntü kaydet</button><button id="raporB">Rapor</button>
@@ -112,6 +112,9 @@ table{border-collapse:collapse;width:100%}th,td{padding:4px 10px;border-bottom:1
 </section>
 <footer id="durumC"><span id="imlecY">Kot, imleç modelin üstündeyken görünür</span><span class="bos"></span><span id="olcek"><i></i><b></b></span><span class="koor">Çizim koordinatı, metre</span></footer>
 <dialog id="rapor" aria-label="Rapor"></dialog>
+<script>
+%DIL%
+</script>
 <script>%THREE%</script>
 <script id="veri" type="application/json">%VERI%</script>
 %SAHA_VERI%
@@ -119,7 +122,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:4px 10px;border-bottom:1
 "use strict";
 const V=JSON.parse(document.getElementById("veri").textContent),$=s=>document.querySelector(s);
 const coz=(s,T)=>{const b=atob(s),d=new Uint8Array(b.length);for(let i=0;i<b.length;i++)d[i]=b.charCodeAt(i);return new T(d.buffer)};
-const say=(n,k=0)=>n.toLocaleString("tr-TR",{minimumFractionDigits:k,maximumFractionDigits:k});
+const say=(n,k=0)=>n.toLocaleString(YEREL(),{minimumFractionDigits:k,maximumFractionDigits:k});
 const hac=n=>Math.abs(n)>=1e5?say(n/1e6,2)+" milyon m³":say(n)+" m³";
 const RENK={taban:"#8b7a62",basamak:"#cdb98f",sev:"#a08258",yol:"#4f6f8c"},TUR={taban:"Taban",basamak:"Basamak",sev:"Şev",yol:"Yol"};
 /* model ağacındaki katman anahtarları; görünümün kendi kuralıyla birlikte uygulanır */
@@ -215,7 +218,7 @@ const kr=$("#kaziKot");kr.min=V.alt;kr.max=V.ust;kr.oninput=()=>{oynar=false;$("
 $("#oynat").onclick=()=>{oynar=!oynar;if(oynar&&kot<=V.alt)kot=V.ust;$("#oynat").textContent=oynar?"Duraklat":"Kazıyı oynat";kaziYaz()};
 
 /* bilgi panosu */
-$("#ad").textContent=V.ad;if(/^https?:/.test(location.protocol)&&/^(127\.0\.0\.1|localhost)$/.test(location.hostname))$("#geri").hidden=false;
+if(Saha){$("#ad").removeAttribute("translate");document.title=cevir(V.ad)}$("#ad").textContent=V.ad;if(/^https?:/.test(location.protocol)&&/^(127\.0\.0\.1|localhost)$/.test(location.hostname))$("#geri").hidden=false;
 $("#dosyaAd").textContent=V.dosya;$("#kunye").textContent=`${V.dosya} çiziminden üretildi. Projeye göredir; sahada doğrulanmadı.`;
 const kac=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),satir=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
 function kart(o,p){const k=$("#kart");if(!o){k.innerHTML=`<dl>${satir("Derinlik",say(DERIN)+" m")}${satir("Kot aralığı",say(V.alt)+"–"+say(V.ust))}${satir("Ocak ağzı alanı",say(V.alan/1e4,1)+" ha")}${satir("Toplam kazı",hac(TOP))}</dl><p class="not" style="margin:8px 0 0">Bir öğe seçince ölçüleri burada görünür.</p>`;return}

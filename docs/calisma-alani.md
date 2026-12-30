@@ -17,6 +17,10 @@
 
 Ölçümler ve sınır değerler o tarayıcıda saklanır; başka bilgisayara veya tarayıcıya taşınmaz.
 
+## Dil
+
+Üst çubuktaki **TR / EN** düğmesi arayüzü, hata iletilerini, raporu ve dışa aktarılan dosyaları (CSV başlıkları, ondalık işareti, DXF katman adları) değiştirir. Seçim o tarayıcıda saklanır. Verdiğiniz proje adları ve notlar çevrilmez. Belgeler ve tanıtım filmi yalnız Türkçedir.
+
 ## Yöntem ve sınırlar
 
 - Yol genişliği (en geniş kamyon × 3,5) ve %10 eğim başlangıç değerlerinin kaynağı uygulamadaki "Kaynak dosyalar" sayfasındadır. Bütün sınırlar örnektir.
@@ -29,4 +33,5 @@
 - Örnek madenin ve pilotların kaynakları tek yerde durur: `web/referanslar.json`. Yeni kaynak eklenince orası güncellenir, ardından `--yenile` çalıştırılır.
 - Hesaplar `ocak/hesap.js`, arayüz `ocak/muhendis.js` ve `ocak/sablon.html`.
 - Arayüz değişince örnek sayfa Blender veya `data/` gerekmeden yenilenir: `python ocak/ikiz.py --yenile`. Önceden yüklenmiş projeler eski arayüzle kalır; çizimi yeniden yükleyin.
-- Testler: `node ocak/test_hesap.js`, `python web/test_sunucu.py`, `python ocak/test_cizim.py`, `python yeralti/test_galeri.py`.
+- Ekrana çıkan metin Türkçe yazılır, İngilizcesi `web/dil.js` sözlüğüne eklenir. Eksik kalanı `node web/test_dil.js` bulur.
+- Testler: `node web/test_dil.js`, `node ocak/test_hesap.js`, `python web/test_sunucu.py`, `python ocak/test_cizim.py`, `python yeralti/test_galeri.py`.

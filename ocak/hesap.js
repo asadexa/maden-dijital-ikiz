@@ -36,8 +36,8 @@ const mesafe=(a,b)=>{const yatay=Math.hypot(b[0]-a[0],b[1]-a[1]),dz=b[2]-a[2];re
 function alan(p){let a=0,c=0;p.forEach((q,i)=>{const w=p[(i+1)%p.length];a+=(q[0]-p[0][0])*(w[1]-p[0][1])-(w[0]-p[0][0])*(q[1]-p[0][1]);c+=Math.hypot(w[0]-q[0],w[1]-q[1])});return{alan:Math.abs(a)/2,cevre:c,kot:p.reduce((s,q)=>s+q[2],0)/p.length}}
 /* 1-2-5 dizisinden, en az x olan adım */
 const adim=x=>{const u=10**Math.floor(Math.log10(x));return[1,2,5,10].map(k=>k*u).find(k=>k>=x*(1-1e-9))};
-/* Excel'in Türkçe ayarına uygun CSV: noktalı virgül, ondalık virgül. Formül gibi başlayan metin zararsızlaştırılır */
-const csv=s=>"\ufeff"+s.map(r=>r.map(h=>typeof h==="number"?(Number.isFinite(h)?String(+h.toFixed(3)).replace(".",","):""):`"${String(h??"").replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')}"`).join(";")).join("\r\n");
+/* Excel'e uygun CSV: Türkçede noktalı virgül ve ondalık virgül, İngilizcede virgül ve nokta. Formül gibi başlayan metin zararsızlaştırılır */
+const csv=(s,en=false)=>"\ufeff"+s.map(r=>r.map(h=>typeof h==="number"?(Number.isFinite(h)?String(+h.toFixed(3)).replace(".",en?".":","):""):`"${String(h??"").replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')}"`).join(en?",":";")).join("\r\n");
 /* R12 DXF: [{katman, kapali, nokta:[[x,y,z]]}] */
 const dxf=c=>["0","SECTION","2","ENTITIES",...c.flatMap(({katman,kapali,nokta})=>["0","POLYLINE","8",katman,"66","1","10","0","20","0","30","0","70",kapali?"9":"8",...nokta.flatMap(q=>["0","VERTEX","8",katman,"10",q[0].toFixed(3),"20",q[1].toFixed(3),"30",(q[2]||0).toFixed(3),"70","32"]),"0","SEQEND","8",katman]),"0","ENDSEC","0","EOF",""].join("\r\n");
 return{kesit,profil,genelSev,profilFarki,izgara,uyum,mesafe,alan,adim,csv,dxf}})();

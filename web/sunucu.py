@@ -45,6 +45,11 @@ def maden():
     return send_file(y) if y.exists() else ("Örnek maden henüz üretilmedi. docs/acik-ocak-pilotu.md içindeki komutları çalıştırın.", 404)
 
 
+@app.get("/dil.js")
+def dil():
+    return send_file(KOK / "web/dil.js")
+
+
 @app.get("/resim/<path:ad>")
 def resim(ad):
     return send_from_directory(KOK / "docs", ad) if re.fullmatch(r"(mormont/)?[\w-]+\.(jpg|png)", ad) else ("", 404)

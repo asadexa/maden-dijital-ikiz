@@ -16,7 +16,7 @@ def gonder(**k):
 
 
 def test_sayfalar():
-    for y in ("/", "/kaynaklar", "/maden", "/projeler"):
+    for y in ("/", "/dil.js", "/kaynaklar", "/maden", "/projeler"):
         assert C.get(y).status_code == 200, y
 
 
