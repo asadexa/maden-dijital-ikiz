@@ -7,7 +7,7 @@ from scipy.spatial import cKDTree
 import galeri as G
 
 KOK = Path(__file__).parents[1] / "data"
-DOKU = {"yduvar": "quarry_wall_02", "ytaban": "rocks_ground_08"}
+DOKU = Path(__file__).parent / "doku"      # Poly Haven (CC0) quarry_wall_02 ve rocks_ground_08, 1024 piksele küçültülmüş
 MODEL = ["y_kamyon", "y_yukleyici", "y_jumbo", "y_siginak", "y_agiz", "y_fan", "y_kacis"]
 PARCA = 45.0             # m, ekrana sığmayan parçalar çizilmesin diye bölme boyu
 EN_COK_UCGEN = 420_000
@@ -181,14 +181,7 @@ def paket(ag, ust, ornek=False):
     return v
 
 
-def ekler():
-    """(dokular, modeller) sayfaya gömülecek metinler."""
-    import io
-    from PIL import Image
-    d = {}
-    for ad, f in DOKU.items():
-        for t in ("renk", "normal"):
-            b = io.BytesIO()
-            Image.open(KOK / f"ocak/doku/{f}_{t}.jpg").convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS).save(b, "JPEG", quality=80)
-            d[f"{ad}_{t}"] = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
-    return d, "\n".join((KOK / f"yeralti/model/{m}.js").read_text("utf-8") for m in MODEL)
+def ekler(ornek):
+    """(dokular, modeller) sayfaya gömülecek metinler. Modeller yalnız örnek madende kullanılır ve Blender ile üretilir."""
+    d = {y.stem: "data:image/jpeg;base64," + base64.b64encode(y.read_bytes()).decode() for y in sorted(DOKU.glob("*.jpg"))}
+    return d, "\n".join((KOK / f"yeralti/model/{m}.js").read_text("utf-8") for m in MODEL) if ornek else ""

@@ -155,6 +155,8 @@ def dene():
     gecici, tarama, tarama_ad = None, None, ""
     try:
         if hazir in ORNEK:
+            if not ORNEK[hazir].exists():
+                return jsonify(hata="Örnek çizim indirilmemiş. İnternet varken baslat.bat dosyasını yeniden açın."), 404
             yol, dosya = ORNEK[hazir], ORNEK[hazir].name
         elif f and f.filename.lower().endswith(".dxf"):
             dosya = Path(f.filename.replace("\\", "/")).name[:80]

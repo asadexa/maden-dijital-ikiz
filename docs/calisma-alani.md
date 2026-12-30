@@ -1,6 +1,6 @@
 # Mühendislik çalışma alanı
 
-`baslat.bat` ile `http://127.0.0.1:8080` açılır. Yalnız bu bilgisayardan erişilir; dosyalar dışarı gönderilmez.
+`baslat.bat` ile `http://127.0.0.1:8080` açılır. İlk açılışta gereken paketleri ve örnek çizimleri kendisi indirir; bunun için yalnız [Python 3.12](https://www.python.org/downloads/) ve internet gerekir, birkaç dakika sürer. Yalnız bu bilgisayardan erişilir; dosyalar dışarı gönderilmez.
 
 ## Ne yapar?
 

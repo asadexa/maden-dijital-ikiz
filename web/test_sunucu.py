@@ -47,6 +47,24 @@ def test_yanlis_dosya_reddedilir():
     assert gonder(tur="ocak", dosya=(io.BytesIO(b"bozuk"), "p.dxf")).status_code == 422
 
 
+def test_yeralti_data_klasoru_olmadan_calisir():
+    import paket
+    kok, paket.KOK = paket.KOK, Path(GECICI.name) / "yok"
+    try:
+        assert gonder(tur="yeralti", ornek="yeralti").status_code == 200
+    finally:
+        paket.KOK = kok
+
+
+def test_eksik_ornek_aciklanir():
+    eski, sunucu.ORNEK["ocak2"] = sunucu.ORNEK["ocak2"], Path("yok.dxf")
+    try:
+        r = gonder(tur="ocak", ornek="ocak2")
+        assert r.status_code == 404 and "baslat.bat" in r.json["hata"]
+    finally:
+        sunucu.ORNEK["ocak2"] = eski
+
+
 def test_eski_sonuc_listede_kalir():
     (sunucu.SONUC / "0123456789ab.html").write_text("<title>A &amp; B</title>", "utf-8")
     assert "A & B" in [p["ad"] for p in C.get("/projeler").json]

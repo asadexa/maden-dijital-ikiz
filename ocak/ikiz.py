@@ -79,8 +79,8 @@ def yeralti_eki(v, yol, ornek=False):
         sak.parent.mkdir(parents=True, exist_ok=True)
         sak.write_text(json.dumps(paket.paket(ag, v["ust"], ornek), default=float), "utf-8")
     v["yeralti"] = json.loads(sak.read_text("utf-8")) | {"dosya": Path(yol).name, "uyari": ag.uyari}
-    doku, model = paket.ekler()
-    return v, f'<script>self.YER_DOKU={json.dumps(doku)};\n{model if ornek else ""}</script>'
+    doku, model = paket.ekler(ornek)
+    return v, f'<script>self.YER_DOKU={json.dumps(doku)};\n{model}</script>'
 
 
 def sayfa(v, saha=("", "const Saha=null;"), yer=""):

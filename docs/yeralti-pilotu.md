@@ -48,7 +48,7 @@ python yeralti/plan.py
 python ocak/ikiz.py data/ocak/kaynak/playpit2023.dxf --tarama data/ocak/kaynak/PlaypitSurf.obj --ad "Örnek Maden" --saha --yeralti yeralti/ornek_yeralti.dxf
 ```
 
-Önce açık ocak pilotundaki veri adımları çalıştırılmış olmalı. Ek Python paketleri: `scikit-image`, `flask`.
+Önce açık ocak pilotundaki veri adımları çalıştırılmış olmalı. Python paketleri `requirements.txt` içindedir. Yüklenen çizimlerde kullanılan iki kaya dokusu `yeralti/doku/` içinde hazırdır.
 
 ## Sınırlar
 
