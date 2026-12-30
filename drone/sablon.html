@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mormont Ocağı: drone modeli ve plan</title>
+<style>
+:root{--yuz:#f6f5f1;--mur:#22261f;--sol:#5d6357;--ciz:#d3d2c8;--vur:#7a2e5c}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;grid-template-columns:330px 1fr;font:15px/1.45 "Segoe UI",Arial,sans-serif;color:var(--mur);background:#cdd3d0;font-variant-numeric:tabular-nums}
+aside{background:var(--yuz);padding:20px;overflow:auto;border-right:1px solid var(--ciz)}
+h1{font-size:21px;line-height:1.2;margin:0 0 6px}h2{font-size:15px;margin:22px 0 6px}p{margin:0 0 8px}.s{color:var(--sol);font-size:13px}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0}dt{color:var(--sol)}dd{margin:0;font-weight:600;text-align:right}
+main{position:relative;overflow:hidden;min-height:0}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.kip{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;background:var(--yuz);border-radius:8px;padding:4px;max-width:calc(100% - 20px);overflow-x:auto}
+button{font:inherit;font-weight:600;border:0;background:none;color:inherit;min-height:40px;padding:0 14px;border-radius:5px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--vur);color:#fff}:focus-visible{outline:3px solid var(--vur);outline-offset:2px}
+#lej{position:absolute;left:14px;bottom:14px;background:var(--yuz);border-radius:8px;padding:10px 14px;font-size:13px;display:grid;gap:4px;max-width:calc(100% - 28px)}
+#lej span{display:flex;gap:8px;align-items:center}#lej i{width:22px;height:5px;border-radius:2px;flex:none}
+#bil{position:absolute;right:14px;bottom:14px;background:var(--yuz);border-radius:8px;padding:10px 14px;font-weight:600}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:60vh auto;height:auto}main{grid-row:1}aside{border:0}#bil{bottom:auto;top:70px;right:10px;font-size:13px;padding:6px 10px}}
+</style></head><body>
+<aside>%PANO%</aside>
+<main><canvas id="c"></canvas>
+<div class="kip" role="group" aria-label="Görünüm"><button data-k="0" aria-pressed="true">Fotoğraf</button><button data-k="1" aria-pressed="false">Plana göre</button><button data-k="2" aria-pressed="false">2019–2021 kazısı</button></div>
+<div id="lej"></div><div id="bil" hidden></div></main>
+<script>%THREE%</script>
+<script>
+const V=%VERI%;
+const coz=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const Z=new Uint16Array(coz(V.z).buffer),F=new Int8Array(coz(V.fark).buffer),P=coz(V.plan);
+const {w,h,g,x0,y1,taban}=V,cv=document.getElementById('c');
+const kot=(x,y)=>{const i=Math.floor((x-x0)/g),j=Math.floor((y1-y)/g);if(i<0||j<0||i>=w||j>=h)return null;const z=Z[j*w+i];return z?taban+z/100:null};
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true}),sc=new THREE.Scene();sc.background=new THREE.Color(0xcdd3d0);
+if('outputColorSpace' in r)r.outputColorSpace=THREE.SRGBColorSpace;
+const kam=new THREE.PerspectiveCamera(42,1,2,6000);kam.up.set(0,0,1);
+const pos=new Float32Array(w*h*3),uv=new Float32Array(w*h*2),ix=[],K=[1,2].map(()=>new Uint8Array(w*h*3));
+const renk=(d,i,c,golge)=>{for(let k=0;k<3;k++)d[i*3+k]=Math.min(255,c[k]*golge)};
+for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=j*w+i,z=Z[n]?taban+Z[n]/100:taban;
+ pos.set([x0+(i+.5)*g,y1-(j+.5)*g,z],n*3);uv.set([(i+.5)/w,1-(j+.5)/h],n*2);
+ if(i<w-1&&j<h-1&&Z[n]&&Z[n+1]&&Z[n+w]&&Z[n+w+1])ix.push(n,n+w,n+1,n+1,n+w,n+w+1);
+ const dx=(Z[n+(i<w-1)]-Z[n])/100/g,dy=(Z[n]-Z[Math.min(n+w,w*h-1)])/100/g,go=(1-.55*dx+.45*dy)/Math.hypot(1,dx,dy)*.62+.38;
+ const p=P[n];renk(K[0],n,[[226,223,212],[196,205,190],[214,206,176],[222,60,38],[245,160,40],[50,110,220]][p],go);
+ const f=F[n]/4,t=Math.min(1,Math.abs(f)/14),b=[232,230,222],e=f>0?[170,35,40]:[30,90,170];
+ renk(K[1],n,Math.abs(f)<.5?b:b.map((v,k)=>v+(e[k]-v)*(.3+.7*t)),go)}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(ix);
+geo.computeBoundingSphere();
+const dok=new THREE.TextureLoader().load(V.foto,()=>ciz());if('colorSpace' in dok)dok.colorSpace=THREE.SRGBColorSpace;dok.anisotropy=8;
+const mF=new THREE.MeshBasicMaterial({map:dok,side:THREE.DoubleSide}),mR=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
+const ag=new THREE.Mesh(geo,mF);sc.add(ag);
+const cizgi=(p,c)=>{const q=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/2));
+ for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*k/n,y=a[1]+(b[1]-a[1])*k/n,z=kot(x,y);if(z)q.push(new THREE.Vector3(x,y,z+1.2))}}
+ const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q,true),q.length*2,.9,5,true),new THREE.MeshBasicMaterial({color:c}));sc.add(m)};
+cizgi(V.kazi,0xd6199b);
+const LEJ=[[['#d6199b','İzin verilen kazı sınırı (resmî plan)']],
+ [['#d6199b','İzin verilen kazı sınırı'],['#d6ceb0','10 m güvenlik şeridi'],['#f5a028','Ocak yüzü sınırı aşmış, şeridin içinde'],['#de3c26','Ocak yüzü şeridi de aşmış'],['#326edc','Taban 455 m’nin altında']],
+ [['#d6199b','İzin verilen kazı sınırı'],['#aa2328','Kazılan (koyu: 14 m ve üstü)'],['#1e5aaa','Dolan']]];
+let kip=0,hed=new THREE.Vector3(...V.hedef),yon=V.yon||-1.2,ac=.72,uz=V.uzak||900;
+function kipSec(k){kip=k;document.querySelectorAll('.kip button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+ if(k){geo.setAttribute('color',new THREE.BufferAttribute(K[k-1],3,true))}ag.material=k?mR:mF;
+ document.getElementById('lej').innerHTML=LEJ[k].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');ciz()}
+let bek=0;function ciz(){if(!bek)bek=requestAnimationFrame(()=>{bek=0;const W=cv.clientWidth,H=cv.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H,false);kam.aspect=W/H;kam.updateProjectionMatrix();
+ kam.position.set(hed.x+uz*Math.cos(ac)*Math.cos(yon),hed.y+uz*Math.cos(ac)*Math.sin(yon),hed.z+uz*Math.sin(ac));kam.lookAt(hed);r.render(sc,kam)})}
+const pt=new Map();let son=0,oy=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);oy=0};
+cv.onpointerup=cv.onpointercancel=e=>{if(pt.size==1&&oy<5&&e.type=='pointerup')oku(e);pt.delete(e.pointerId);son=0};
+cv.onpointermove=e=>{const a=pt.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];oy+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pt.size==2){const [p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(son)uz=Math.min(2500,Math.max(40,uz*son/d));son=d;kay(dx/2,dy/2)}
+ else if(e.shiftKey||e.buttons==2)kay(dx,dy);else{yon-=dx*.005;ac=Math.min(1.55,Math.max(.08,ac+dy*.005))}ciz()};
+function kay(dx,dy){const s=uz/cv.clientHeight*.8;hed.x+=(Math.sin(yon)*dx-Math.cos(yon)*dy)*s;hed.y+=(-Math.cos(yon)*dx-Math.sin(yon)*dy)*s;}
+cv.oncontextmenu=e=>e.preventDefault();cv.addEventListener('wheel',e=>{e.preventDefault();uz=Math.min(2500,Math.max(40,uz*Math.exp(e.deltaY*.001)));ciz()},{passive:false});
+function oku(e){const b=cv.getBoundingClientRect(),i=new THREE.Raycaster();i.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),kam);
+ const v=i.intersectObject(ag)[0],d=document.getElementById('bil');d.hidden=!v;if(v)d.textContent=`Kot ${v.point.z.toLocaleString('tr',{minimumFractionDigits:1,maximumFractionDigits:1})} m (izin verilen en düşük kot: 455 m)`}
+document.querySelectorAll('.kip button').forEach(b=>b.onclick=()=>kipSec(+b.dataset.k));
+new ResizeObserver(ciz).observe(cv);kipSec(0);
+window.__gor=(k,y,a,u)=>{yon=y;ac=a;uz=u;kipSec(k)};
+</script></body></html>
